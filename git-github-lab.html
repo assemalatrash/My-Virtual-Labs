@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-lang="bilingual">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Git ↔ GitHub Sync Pro Workbench v2</title>
+  <link rel="stylesheet" href="css/platform.css" />
+</head>
+<body>
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- 1. TOP HEADER BAR (Inspired by Node.js + OSI Pro Labs) -->
+  <header class="top-bar">
+    <div class="top-inner">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <a href="index.html" class="ctrl-btn" title="Back to Labs Hub">← Hub</a>
+        <div class="brand">
+          <span class="brand-dot" id="repo-dot"></span>
+          <span>Git ↔ GitHub Pro v2</span>
+        </div>
+        <span id="repo-status-pill" class="badge b-warn">Not Initialized</span>
+      </div>
+
+      <div class="controls">
+        <button id="btn-toggle-guide" class="ctrl-btn active">📘 Guide</button>
+        <button id="btn-mode-toggle" class="ctrl-btn">🎯 Missions</button>
+        <button id="btn-cheatsheet" class="ctrl-btn">⚡ Matrix</button>
+        <button id="btn-lang" class="ctrl-btn">EN+AR</button>
+        <button id="btn-theme" class="ctrl-btn">☀️ White</button>
+        <button id="btn-sound" class="ctrl-btn">🔊</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container-wide">
+    <!-- 2. LIVE 4-ZONE ANIMATED DATA-PACKET VISUALIZER -->
+    <section class="tier-bar" dir="ltr" aria-label="4-Zone Git Sync Architecture">
+      <div class="tier-node" id="z-node-0"><span>💻</span><span>Working Dir</span><small id="z-cnt-0">4 files</small></div>
+      <div class="tier-track" id="track-0">
+        <div class="tier-line"></div>
+        <span class="tier-lbl" id="tlbl-0">git add</span>
+      </div>
+      <div class="tier-node" id="z-node-1"><span>📦</span><span>Staging</span><small id="z-cnt-1">0 staged</small></div>
+      <div class="tier-track" id="track-1">
+        <div class="tier-line"></div>
+        <span class="tier-lbl" id="tlbl-1">git commit</span>
+      </div>
+      <div class="tier-node" id="z-node-2"><span>🗂️</span><span>Local Repo</span><small id="z-cnt-2">0 commits</small></div>
+      <div class="tier-track" id="track-2">
+        <div class="tier-line"></div>
+        <span class="tier-lbl" id="tlbl-2">push / pull</span>
+      </div>
+      <div class="tier-node" id="z-node-3"><span>☁️</span><span>GitHub Cloud</span><small id="z-cnt-3">unlinked</small></div>
+    </section>
+
+    <!-- 3. COLLAPSIBLE GUIDED MISSIONS BAR (8 Practical Missions) -->
+    <section id="missions-bar" class="missions-bar">
+      <div class="missions-top">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="badge b-acc" id="m-progress-badge">Progress: 0/8</span>
+          <div id="m-dots" class="m-dots"></div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button id="btn-m-hint" class="ctrl-btn" style="min-height:30px;padding:4px 10px;">💡 Hint</button>
+          <button id="btn-m-reset" class="ctrl-btn" style="min-height:30px;padding:4px 10px;">↻ Reset</button>
+        </div>
+      </div>
+      <div class="mission-box">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span id="m-icon">🎯</span>
+          <strong id="m-title" class="en-block" dir="ltr"></strong>
+          <span id="m-title-ar" class="ar-block" dir="rtl" style="color:var(--accent);font-weight:700;"></span>
+        </div>
+        <div id="m-desc" class="en-block" dir="ltr" style="color:var(--muted);margin-top:3px;"></div>
+        <div id="m-desc-ar" class="ar-block" dir="rtl" style="color:var(--muted);margin-top:2px;"></div>
+        <div id="m-hint-box" style="display:none;margin-top:8px;padding-top:6px;border-top:1px dashed var(--border);font-family:monospace;color:var(--warn);"></div>
+      </div>
+    </section>
+
+    <!-- 4. MAIN PRO WORKBENCH SHELL (Study Guide Side Panel + 4-Module Workspace) -->
+    <div class="wb-shell" style="margin-top:12px;">
+      <!-- COLLAPSIBLE INTEGRATED STUDY GUIDE (7 Bilingual Lessons) -->
+      <aside id="wb-guide" class="wb-guide">
+        <div class="wb-guide-head">
+          <div>
+            <strong style="font-size:0.88rem;">📘 Interactive Study Guide</strong>
+            <div style="font-size:0.72rem;color:var(--muted);">دليل الشرح المتزامن مع المختبر</div>
+          </div>
+          <button id="btn-close-guide" class="ctrl-btn" style="min-height:30px;padding:2px 9px;">✕</button>
+        </div>
+        <div id="guide-tabs" class="wb-guide-tabs"></div>
+        <div id="guide-body" class="wb-guide-body"></div>
+        <div class="wb-guide-foot">
+          <button id="g-prev" class="ctrl-btn" style="min-height:32px;">← Prev</button>
+          <span id="g-counter" style="font-family:monospace;font-size:0.76rem;color:var(--muted);">1 / 7</span>
+          <button id="g-next" class="ctrl-btn primary" style="min-height:32px;">Next →</button>
+        </div>
+      </aside>
+
+      <!-- MAIN 4-MODULE INTERACTIVE WORKSPACE -->
+      <main class="wb-main">
+        <div class="wb-tabs" role="tablist">
+          <button class="wb-tab active" data-tab="ide">💻 1. IDE + Git CLI + GitHub</button>
+          <button class="wb-tab" data-tab="mapper">🧩 2. 4-Zone Mapper (16)</button>
+          <button class="wb-tab" data-tab="tickets">🩺 3. Error Tickets (6)</button>
+          <button class="wb-tab" data-tab="gitignore">🛡️ 4. .gitignore Shield</button>
+        </div>
+
+        <!-- TAB 1: VIRTUAL IDE + GIT CLI + LIVE GITHUB CLOUD -->
+        <section id="tab-ide" class="ide-grid">
+          <!-- Left: Virtual Code Editor + Git CLI Terminal -->
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <!-- Virtual VS Code Editor -->
+            <div class="ide-panel">
+              <div class="ide-head">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span>💻 Local PC Folder (~/my-website)</span>
+                  <span id="unsaved-flag" class="badge b-warn" style="display:none;">● Unsaved</span>
+                </div>
+                <div style="display:flex;gap:6px;">
+                  <button id="btn-new-file" class="mini-btn">+ New File</button>
+                  <button id="btn-save-file" class="ctrl-btn primary" style="min-height:30px;padding:3px 10px;">💾 Save</button>
+                </div>
+              </div>
+              <div class="ide-body-split">
+                <div id="file-tree" class="file-tree" dir="ltr"></div>
+                <textarea id="code-area" class="code-area" dir="ltr" spellcheck="false"></textarea>
+              </div>
+            </div>
+
+            <!-- Simulated Git CLI Terminal with Mobile Tap Chips -->
+            <div class="ide-panel">
+              <div class="ide-head">
+                <span>⌨️ Git CLI Terminal (Mobile Tap Ready)</span>
+                <div style="display:flex;gap:5px;">
+                  <button class="mini-btn" data-quick-cmd="help">help</button>
+                  <button class="mini-btn" data-quick-cmd="clear">clear</button>
+                </div>
+              </div>
+              <div class="terminal-box" style="margin:0;border:none;border-radius:0;" dir="ltr">
+                <div id="cli-log" class="cli-log"></div>
+                <div class="chip-builder" id="cli-chips">
+                  <button class="token-chip" data-quick-cmd="git init">git init</button>
+                  <button class="token-chip" data-quick-cmd="git status">git status</button>
+                  <button class="token-chip" data-quick-cmd="git add .">git add .</button>
+                  <button class="token-chip" data-quick-cmd='git commit -m "update"'>git commit -m "update"</button>
+                  <button class="token-chip" data-quick-cmd="git branch -M main">git branch -M main</button>
+                  <button class="token-chip" data-quick-cmd="git remote add origin https://github.com/alex/my-website.git">remote add origin</button>
+                  <button class="token-chip" data-quick-cmd="git push -u origin main">git push -u origin main</button>
+                  <button class="token-chip" data-quick-cmd="git pull origin main">git pull</button>
+                  <button class="token-chip" data-quick-cmd="git log --oneline">git log</button>
+                  <button class="token-chip" data-quick-cmd="git diff">git diff</button>
+                </div>
+                <form id="cli-form" class="term-form">
+                  <span class="term-prompt">~/my-website $</span>
+                  <input id="cli-input" class="term-input" placeholder="Type git command or tap a chip above..." autocomplete="off" autocapitalize="off" spellcheck="false" />
+                  <button type="submit" class="term-run-btn">Run ↵</button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Live GitHub.com Cloud Repo & Visual Commit Graph -->
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="ide-panel">
+              <div class="ide-head">
+                <span>☁️ GitHub.com Cloud (origin/main)</span>
+                <button id="btn-remote-edit" class="ctrl-btn active" style="min-height:30px;padding:3px 10px;">✏️ Edit README Online</button>
+              </div>
+              <div style="padding:12px;display:flex;flex-direction:column;gap:10px;" id="cloud-inspector"></div>
+            </div>
+
+            <div class="ide-panel">
+              <div class="ide-head">
+                <span>🌳 Visual Commit Graph (Local vs Cloud)</span>
+                <span id="branch-pill" class="badge b-purp">branch: (none)</span>
+              </div>
+              <div style="padding:12px;" id="commit-graph-box" dir="ltr"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: 4-ZONE COMMAND & CONCEPT MAPPER (16 ITEMS) -->
+        <section id="tab-mapper" class="card" style="display:none;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+            <div>
+              <div class="card-badge">🧩 CLASSIFICATION LAB (OSI-STYLE)</div>
+              <h3 style="margin:0;">Git 4-Zone Command &amp; Concept Mapper</h3>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span id="map-stats" class="badge b-ok">Mapped: 0/16 • 100%</span>
+              <button id="btn-map-reset" class="ctrl-btn" style="min-height:32px;">🔀 Shuffle</button>
+            </div>
+          </div>
+          <div id="map-feedback" class="mapper-fb">👆 اختر بطاقة أمر من اليسار ثم اضغط على المحطة الصحيحة من المحطات الأربع.</div>
+          <div class="mapper-grid">
+            <div id="map-pool" class="mapper-pool"></div>
+            <div id="map-targets"></div>
+          </div>
+        </section>
+
+        <!-- TAB 3: REAL-WORLD GIT TROUBLESHOOTING TICKETS (6 NOC SCENARIOS) -->
+        <section id="tab-tickets" class="card" style="display:none;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+            <div>
+              <div class="card-badge">🩺 REAL-WORLD GIT DIAGNOSTICS</div>
+              <h3 style="margin:0;">Git Sync Error Tickets (6 Scenarios)</h3>
+            </div>
+            <span id="ts-stats" class="badge b-ok">Solved: 0 / 6</span>
+          </div>
+          <div id="ts-strip" class="ticket-strip"></div>
+          <div id="ts-workspace"></div>
+        </section>
+
+        <!-- TAB 4: LIVE .gitignore SHIELD LAB -->
+        <section id="tab-gitignore" class="card" style="display:none;">
+          <div class="card-badge">🛡️ PRIVACY &amp; REPO HYGIENE SANDBOX</div>
+          <h3 class="en-block" dir="ltr">Live .gitignore Filter Simulator</h3>
+          <h4 class="ar-block" dir="rtl">عدّل قواعد .gitignore وشاهد فوراً أي الملفات سترتفع لـ GitHub وأيها ستُحجب بأمان</h4>
+          <div class="sandbox-grid">
+            <div class="sb-box" dir="ltr">
+              <div class="sb-head">
+                <span>📄 .gitignore Rules</span>
+                <button id="btn-ig-best" class="mini-btn">✨ Load Best Practice</button>
+              </div>
+              <textarea id="ig-editor" class="sb-textarea" rows="8" spellcheck="false"></textarea>
+            </div>
+            <div class="sb-box">
+              <div class="sb-head"><span>🔍 Live Upload Inspection</span></div>
+              <div id="ig-results"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- 1-PAGE RAPID GIT REFERENCE MATRIX MODAL -->
+  <div id="cheat-modal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="ide-head" style="margin:-18px -18px 14px;padding:12px 16px;">
+        <strong>⚡ 1-Page Git ↔ GitHub Rapid Command Matrix</strong>
+        <button id="cheat-close" class="ctrl-btn" style="min-height:30px;">✕</button>
+      </div>
+      <div id="cheat-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/sound-fx.js"></script>
+  <script src="js/git-pro-workbench.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+{
+  "platformVersion": "2.0",
+  "title": "Interactive Self-Learning Labs Platform",
+  "subtitle": "منصة المختبرات التفاعلية الذاتية — أبيض/أسود • صوت وحركة • جاهزة للهاتف وGitHub Pages",
+  "labs": [
+    {
+      "id": "git-github-sync-lab",
+      "sectionId": "git-github",
+      "sectionTitle": "Git & GitHub",
+      "title": "Git ↔ GitHub Sync Pro Workbench (v2)",
+      "subtitle": "مختبر عملي متطور بمستوى بيئة تطوير حقيقية (IDE + طرفية + مخطط تدفق 4 محطات + تصنيف الأوامر + تذاكر أعطال واقعية)",
+      "mode": "PRACTICAL_FROM_SCRATCH",
+      "language": "bilingual",
+      "estimatedMinutes": 35,
+      "tags": [
+        "git",
+        "github",
+        "cli",
+        "ide-workbench",
+        "sync",
+        "mobile-first"
+      ],
+      "coverImage": "assets/img/git-github-sync.webp",
+      "jsonPath": "data/labs/git-github-sync-lab.json",
+      "dedicatedWorkbenchUrl": "git-github-lab.html",
+      "stepsCount": 7
+    },
+    {
+      "id": "nodejs-backend-lab",
+      "sectionId": "web-dev",
+      "sectionTitle": "Web Dev & Backend",
+      "title": "Interactive Node.js Backend Lab (Express • EJS • MongoDB • Postman)",
+      "subtitle": "مختبر محاكاة Node.js التفاعلي الشامل: Express وEJS وMongoDB Atlas وعمليات CRUD والنشر عبر Render",
+      "mode": "SOURCE_STRICT",
+      "language": "bilingual",
+      "estimatedMinutes": 45,
+      "tags": [
+        "nodejs",
+        "express",
+        "ejs",
+        "mongodb",
+        "mongoose",
+        "postman",
+        "crud",
+        "render"
+      ],
+      "coverImage": "assets/img/nodejs-backend-lab.webp",
+      "jsonPath": "data/labs/nodejs-backend-lab.json",
+      "dedicatedWorkbenchUrl": null,
+      "stepsCount": 8
+    },
+    {
+      "id": "special-relativity-lab",
+      "sectionId": "physics",
+      "sectionTitle": "Physics",
+      "title": "RelativityLab — Special Relativity Interactive Workbench",
+      "subtitle": "مختبر النسبية الخاصة التفاعلي: ساعة الضوء وتمدد الزمن، انكماش الطول وتحلل الميونات، مخطط مينكوفسكي، جمع السرعات النسبي، ومثلث الطاقة والزخم",
+      "mode": "SOURCE_STRICT",
+      "language": "bilingual",
+      "estimatedMinutes": 45,
+      "tags": [
+        "physics",
+        "special-relativity",
+        "lorentz",
+        "minkowski",
+        "muon-decay",
+        "ap-physics"
+      ],
+      "coverImage": "assets/img/special-relativity-lab.webp",
+      "jsonPath": "data/labs/special-relativity-lab.json",
+      "dedicatedWorkbenchUrl": null,
+      "stepsCount": 5
+    },
+    {
+      "id": "osi-model-7-layer-lab",
+      "sectionId": "cybersecurity",
+      "sectionTitle": "Networking & Cybersecurity",
+      "title": "OSI Model 7-Layer Virtual Lab & NOC Simulator",
+      "subtitle": "مختبر نموذج OSI ذي الطبقات السبع: معمارية الطبقات، محاكاة التغليف عبر 15 خطوة، تصنيف 28 بروتوكولاً وجهازاً، و10 تذاكر أعطال شبكية",
+      "mode": "SOURCE_STRICT",
+      "language": "bilingual",
+      "estimatedMinutes": 50,
+      "tags": [
+        "networking",
+        "osi-model",
+        "cybersecurity",
+        "tcp-ip",
+        "encapsulation",
+        "troubleshooting"
+      ],
+      "coverImage": "assets/img/osi-model-7-layer-lab.webp",
+      "jsonPath": "data/labs/osi-model-7-layer-lab.json",
+      "dedicatedWorkbenchUrl": null,
+      "stepsCount": 5
+    },
+    {
+      "id": "lills-method-cubic-lab",
+      "sectionId": "mathematics",
+      "sectionTitle": "Mathematics",
+      "title": "Lill's Method (1867) — Interactive Cubic Equation Lab",
+      "subtitle": "مختبر طريقة ليل الهندسية (1867) لحل المعادلات التكعيبية بيانياً عبر مسار السلحفاة والأشعة المتعامدة x = −tan(θ)",
+      "mode": "SOURCE_STRICT",
+      "language": "bilingual",
+      "estimatedMinutes": 25,
+      "tags": [
+        "math",
+        "cubic-equations",
+        "lills-method",
+        "geometry",
+        "horner",
+        "roots"
+      ],
+      "coverImage": "assets/img/lills-method-cubic-lab.webp",
+      "jsonPath": "data/labs/lills-method-cubic-lab.json",
+      "dedicatedWorkbenchUrl": null,
+      "stepsCount": 5
+    }
+  ]
+}

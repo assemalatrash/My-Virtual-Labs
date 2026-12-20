@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-lang="bilingual">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Universal JSON Lab Viewer</title>
+  <link rel="stylesheet" href="css/platform.css" />
+</head>
+<body>
+  <canvas id="fx-canvas"></canvas>
+
+  <header class="top-bar">
+    <div class="top-inner">
+      <a href="index.html" class="brand">
+        <span>←</span>
+        <span id="viewer-brand">JSON Lab Player</span>
+      </a>
+      <div class="controls">
+        <button id="btn-checklist" class="ctrl-btn">✅ Coverage</button>
+        <button id="btn-lang" class="ctrl-btn">EN+AR</button>
+        <button id="btn-theme" class="ctrl-btn">☀️ White</button>
+        <button id="btn-sound" class="ctrl-btn">🔊</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="step-container" class="container-narrow"></main>
+
+  <nav class="bottom-nav">
+    <div class="bottom-inner">
+      <button id="nav-prev" class="nav-btn">← Prev</button>
+      <button id="nav-steps" class="nav-btn">☰ Steps</button>
+      <button id="nav-next" class="nav-btn primary">Next ➔</button>
+    </div>
+  </nav>
+
+  <div id="steps-modal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="ide-head" style="margin:-18px -18px 14px;padding:12px 16px;">
+        <strong>🗺️ Lab Steps & Coverage Checklist</strong>
+        <button id="modal-close" class="ctrl-btn">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="data/platform-bundle.js"></script>
+  <script src="js/sound-fx.js"></script>
+  <script src="js/lab-viewer.js"></script>
+</body>
+</html>

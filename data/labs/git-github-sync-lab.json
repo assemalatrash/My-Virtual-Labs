@@ -1,0 +1,574 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "id": "git-github-sync-lab",
+    "sectionId": "git-github",
+    "sectionTitle": "Git & GitHub",
+    "title": "Git ↔ GitHub Sync Pro Workbench (v2)",
+    "subtitle": "مختبر عملي متطور بمستوى بيئة تطوير حقيقية (IDE + طرفية + مخطط تدفق 4 محطات + تصنيف الأوامر + تذاكر أعطال واقعية)",
+    "mode": "PRACTICAL_FROM_SCRATCH",
+    "language": "bilingual",
+    "secondaryLanguage": "ar",
+    "estimatedMinutes": 35,
+    "tags": [
+      "git",
+      "github",
+      "cli",
+      "ide-workbench",
+      "sync",
+      "mobile-first"
+    ],
+    "coverImage": "assets/img/git-github-sync.webp",
+    "dedicatedWorkbenchUrl": "git-github-lab.html"
+  },
+  "coverageChecklist": [
+    {
+      "sourceTopic": "4-Zone Architecture & Packet Flow (PC, Staging, Local Repo, GitHub)",
+      "coveredInStep": "step-1"
+    },
+    {
+      "sourceTopic": "First-Time Identity & Initialization (config, init, status)",
+      "coveredInStep": "step-2"
+    },
+    {
+      "sourceTopic": "Daily Local Checkpoint Cycle (add, commit, log, diff)",
+      "coveredInStep": "step-3"
+    },
+    {
+      "sourceTopic": "Connecting PC to GitHub & First Push (branch -M main, remote add, push -u)",
+      "coveredInStep": "step-4"
+    },
+    {
+      "sourceTopic": "Reverse Sync & Privacy Shield (clone, pull, fetch, .gitignore)",
+      "coveredInStep": "step-5"
+    },
+    {
+      "sourceTopic": "Interactive 4-Zone Command & Concept Mapper (16 Items)",
+      "coveredInStep": "step-6"
+    },
+    {
+      "sourceTopic": "Real-World Git Troubleshooting Tickets (6 NOC Scenarios) & Rapid Cheat Sheet",
+      "coveredInStep": "step-7"
+    }
+  ],
+  "steps": [
+    {
+      "id": "step-1",
+      "title": "1. The 4-Zone Sync Architecture (PC ↔ GitHub)",
+      "translation": "١. معمارية المناطق الأربع بين جهازك وGitHub",
+      "objective": "Visualize the 4 stations every file passes through so commands become intuitive.",
+      "objectiveTranslation": "تصوّر المحطات الأربع التي تمر بها ملفاتك لتفهم معنى كل أمر فوراً دون حفظ أعمى.",
+      "blocks": [
+        {
+          "type": "concept_card",
+          "title": "Why Git Uses a 3-Step Pipeline to Sync with GitHub",
+          "translation": "لماذا يستخدم Git ثلاث خطوات واضحة للمزامنة مع GitHub؟",
+          "bodyHtml": "<p><strong>Git</strong> tracks versions locally on your PC, while <strong>GitHub</strong> hosts your remote cloud copy (<code>origin</code>). Moving changes upward follows 3 deliberate stages: select files (<code>git add</code>), lock a labeled snapshot (<code>git commit</code>), and transmit commits to GitHub (<code>git push</code>). Bringing online changes down uses <code>git clone</code> (first time) or <code>git pull</code> (daily updates).</p>",
+          "translationHtml": "<p><strong>Git</strong> يدير النسخ محلياً داخل جهازك، بينما <strong>GitHub</strong> هو المستودع السحابي (<code>origin</code>). رفع تعديلاتك يمر بـ 3 خطوات دقيقة: اختيار الملفات (<code>git add</code>)، حفظ لقطة برسالة واضحة (<code>git commit</code>)، ثم الرفع للسحابة (<code>git push</code>). أما سحب التعديلات من السحابة لجهازك فيتم عبر <code>git clone</code> أول مرة أو <code>git pull</code> يومياً.</p>",
+          "keyPoints": [
+            "Working Directory (💻): Your live project folder where you edit files.",
+            "Staging Area (📦): Preparation box holding only files selected for the next commit.",
+            "Local Repository .git (🗂️): Offline snapshot database storing full commit history.",
+            "GitHub Cloud origin (☁️): Remote repository for backup, collaboration, and GitHub Pages."
+          ]
+        },
+        {
+          "type": "interactive_svg",
+          "title": "Interactive 4-Zone Data Flow Map",
+          "translation": "اضغط على أي محطة في المخطط لاستكشاف وظيفتها",
+          "svgHtml": "<svg viewBox=\"0 0 760 250\" class=\"arch-svg\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs><marker id=\"g-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"currentColor\"/></marker></defs>\n  <g class=\"svg-zone\" data-hotspot=\"0\"><rect x=\"15\" y=\"38\" width=\"155\" height=\"120\" rx=\"14\" class=\"zone-box\"/><text x=\"92\" y=\"76\" text-anchor=\"middle\" class=\"zone-icon\">💻</text><text x=\"92\" y=\"106\" text-anchor=\"middle\" class=\"zone-title\">Working Dir</text><text x=\"92\" y=\"128\" text-anchor=\"middle\" class=\"zone-sub\">ملفات الكمبيوتر</text></g>\n  <g class=\"svg-zone\" data-hotspot=\"1\"><rect x=\"208\" y=\"38\" width=\"155\" height=\"120\" rx=\"14\" class=\"zone-box\"/><text x=\"285\" y=\"76\" text-anchor=\"middle\" class=\"zone-icon\">📦</text><text x=\"285\" y=\"106\" text-anchor=\"middle\" class=\"zone-title\">Staging Area</text><text x=\"285\" y=\"128\" text-anchor=\"middle\" class=\"zone-sub\">صندوق التجهيز</text></g>\n  <g class=\"svg-zone\" data-hotspot=\"2\"><rect x=\"401\" y=\"38\" width=\"155\" height=\"120\" rx=\"14\" class=\"zone-box\"/><text x=\"478\" y=\"76\" text-anchor=\"middle\" class=\"zone-icon\">🗂️</text><text x=\"478\" y=\"106\" text-anchor=\"middle\" class=\"zone-title\">Local Repo</text><text x=\"478\" y=\"128\" text-anchor=\"middle\" class=\"zone-sub\">سجل النسخ (.git)</text></g>\n  <g class=\"svg-zone\" data-hotspot=\"3\"><rect x=\"594\" y=\"38\" width=\"155\" height=\"120\" rx=\"14\" class=\"zone-box\"/><text x=\"671\" y=\"76\" text-anchor=\"middle\" class=\"zone-icon\">☁️</text><text x=\"671\" y=\"106\" text-anchor=\"middle\" class=\"zone-title\">GitHub Cloud</text><text x=\"671\" y=\"128\" text-anchor=\"middle\" class=\"zone-sub\">origin / main</text></g>\n  <line x1=\"170\" y1=\"88\" x2=\"205\" y2=\"88\" class=\"flow-arrow\" marker-end=\"url(#g-arr)\"/><text x=\"188\" y=\"76\" text-anchor=\"middle\" class=\"arrow-lbl\">add</text>\n  <line x1=\"363\" y1=\"88\" x2=\"398\" y2=\"88\" class=\"flow-arrow\" marker-end=\"url(#g-arr)\"/><text x=\"380\" y=\"76\" text-anchor=\"middle\" class=\"arrow-lbl\">commit</text>\n  <line x1=\"556\" y1=\"88\" x2=\"591\" y2=\"88\" class=\"flow-arrow\" marker-end=\"url(#g-arr)\"/><text x=\"573\" y=\"76\" text-anchor=\"middle\" class=\"arrow-lbl\">push</text>\n  <path d=\"M 671 164 L 671 215 L 92 215 L 92 164\" fill=\"none\" class=\"flow-arrow\" marker-end=\"url(#g-arr)\"/>\n  <rect x=\"305\" y=\"199\" width=\"150\" height=\"28\" rx=\"14\" class=\"pull-pill\"/><text x=\"380\" y=\"218\" text-anchor=\"middle\" class=\"arrow-lbl-inv\">git pull / clone</text>\n</svg>",
+          "hotspots": [
+            {
+              "label": "💻 Working Directory",
+              "detail": "Your normal project folder on PC. Edit HTML/CSS/JS here. Check state anytime with: git status"
+            },
+            {
+              "label": "📦 Staging Area",
+              "detail": "Preparation area populated via 'git add'. Lets you pick specific files while keeping unfinished edits out."
+            },
+            {
+              "label": "🗂️ Local Repo (.git)",
+              "detail": "Permanent local snapshots created via 'git commit -m \"...\"'. Works 100% offline."
+            },
+            {
+              "label": "☁️ GitHub Remote (origin)",
+              "detail": "Cloud repository on GitHub.com. Send commits up with 'git push', bring remote edits down with 'git pull'."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "title": "2. Identity Setup & Initializing a Local Folder",
+      "translation": "٢. إعداد الهوية وتهيئة مجلد المشروع",
+      "objective": "Set your Git signature once, activate tracking with git init, and inspect status.",
+      "objectiveTranslation": "تثبيت توقيعك مرة واحدة، وتفعيل التتبع عبر git init، وفحص الحالة بـ git status.",
+      "blocks": [
+        {
+          "type": "concept_card",
+          "title": "One-Time Signature & Starting Local Tracking",
+          "translation": "توقيعك الشخصي وبوصلة git status",
+          "bodyHtml": "<p>Run <code>git config --global</code> once per PC so every commit carries your name and email. Inside any folder, <code>git init</code> creates the hidden <code>.git</code> engine. Whenever unsure, <code>git status</code> safely tells you exactly where every file stands.</p>",
+          "translationHtml": "<p>أمر <code>git config --global</code> يُنفّذ مرة واحدة لتسجيل اسمك وبريدك. وداخل أي مجلد، <code>git init</code> يفعّل محرك التتبع المخفي <code>.git</code>. وأمر <code>git status</code> هو بوصلتك الآمنة في أي لحظة.</p>",
+          "keyPoints": [
+            "git config --global user.name \"Name\" — يضبط اسم المؤلف.",
+            "git init — يحوّل المجلد المحلي لمستودع Git.",
+            "git status — يعرض الملفات الجديدة والمعدّلة والمجهّزة دون أي تغيير."
+          ]
+        },
+        {
+          "type": "guided_terminal",
+          "title": "Task 2.1 — Initialize Repository",
+          "translation": "مهمة ٢.١ — فعّل Git داخل مجلد المشروع",
+          "task": "Initialize a new Git repository in ~/my-website.",
+          "taskTranslation": "حوّل المجلد ~/my-website إلى مستودع Git.",
+          "expectedCommand": "git init",
+          "acceptedAliases": [
+            "git init ."
+          ],
+          "chips": [
+            "git",
+            "init"
+          ],
+          "simEffect": "init",
+          "simulatedOutput": "Initialized empty Git repository in ~/my-website/.git/",
+          "explanation": "Hidden .git folder created! Now Git tracks changes in this project."
+        },
+        {
+          "type": "guided_terminal",
+          "title": "Task 2.2 — Inspect Project Compass",
+          "translation": "مهمة ٢.٢ — افحص حالة ملفات المشروع",
+          "task": "Check which files are untracked or modified.",
+          "taskTranslation": "اعرف الملفات غير المتتبّعة أو المعدّلة الآن.",
+          "expectedCommand": "git status",
+          "acceptedAliases": [
+            "git status -s"
+          ],
+          "chips": [
+            "git",
+            "status"
+          ],
+          "simEffect": "status",
+          "simulatedOutput": "On branch main\nUntracked files:\n\tindex.html\n\tstyle.css",
+          "explanation": "Untracked files live on your PC but haven't entered the Staging box yet."
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "title": "3. Daily Local Checkpoint: Stage, Commit & Log",
+      "translation": "٣. الحفظ المحلي اليومي: التجهيز والحفظ والسجل",
+      "objective": "Stage edits, seal meaningful commits, inspect diffs, and read commit history.",
+      "objectiveTranslation": "تجهيز الملفات، حفظ لقطة برسالة واضحة، وفحص الفروقات وسجل النسخ.",
+      "blocks": [
+        {
+          "type": "guided_terminal",
+          "title": "Task 3.1 — Stage All Modified Files",
+          "translation": "مهمة ٣.١ — أدخل الملفات إلى صندوق التجهيز",
+          "task": "Stage all files in the project folder.",
+          "taskTranslation": "جهّز جميع ملفات المجلد دفعة واحدة.",
+          "expectedCommand": "git add .",
+          "acceptedAliases": [
+            "git add -A",
+            "git add --all"
+          ],
+          "chips": [
+            "git",
+            "add",
+            "."
+          ],
+          "simEffect": "stage",
+          "simulatedOutput": "📦 Staged: index.html, style.css (Working Dir → Staging Area)",
+          "explanation": "Use 'git add filename' for a single file, or 'git add .' for everything."
+        },
+        {
+          "type": "guided_terminal",
+          "title": "Task 3.2 — Seal a Commit Snapshot",
+          "translation": "مهمة ٣.٢ — احفظ لقطة رسمية (Commit)",
+          "task": "Commit staged files with message \"Initial website\".",
+          "taskTranslation": "احفظ النسخة برسالة \"Initial website\".",
+          "expectedCommand": "git commit -m \"Initial website\"",
+          "acceptedAliases": [
+            "regex:^git\\s+commit\\s+-m\\s+[\"'].+[\"']$"
+          ],
+          "chips": [
+            "git",
+            "commit",
+            "-m",
+            "\"Initial website\""
+          ],
+          "simEffect": "commit",
+          "simulatedOutput": "[main a1b2c3d] Initial website\n 2 files changed, 48 insertions(+)",
+          "explanation": "Your snapshot is permanently saved offline inside .git!"
+        },
+        {
+          "type": "guided_terminal",
+          "title": "Task 3.3 — Read Compact Commit History",
+          "translation": "مهمة ٣.٣ — استعرض سجل النسخ المختصر",
+          "task": "Display your commits in one-line format.",
+          "taskTranslation": "اعرض سجل الـ commits بسطر واحد لكل نسخة.",
+          "expectedCommand": "git log --oneline",
+          "acceptedAliases": [
+            "git log"
+          ],
+          "chips": [
+            "git",
+            "log",
+            "--oneline"
+          ],
+          "simEffect": "log",
+          "simulatedOutput": "a1b2c3d (HEAD -> main) Initial website",
+          "explanation": "HEAD -> main shows your active branch and latest commit hash."
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "title": "4. Link Local PC to GitHub & Push",
+      "translation": "٤. ربط جهازك بـ GitHub والرفع للسحابة",
+      "objective": "Set branch to main, attach GitHub URL as origin, and push commits live.",
+      "objectiveTranslation": "توحيد الفرع إلى main، ربط رابط GitHub باسم origin، ورفع المشروع.",
+      "blocks": [
+        {
+          "type": "guided_terminal",
+          "title": "Task 4.1 — Rename Primary Branch to main",
+          "translation": "مهمة ٤.١ — ضبط الفرع الرئيسي إلى main",
+          "task": "Ensure the active branch is named main.",
+          "taskTranslation": "اجعل اسم الفرع الرئيسي main.",
+          "expectedCommand": "git branch -M main",
+          "acceptedAliases": [
+            "git branch -m main"
+          ],
+          "chips": [
+            "git",
+            "branch",
+            "-M",
+            "main"
+          ],
+          "simEffect": "branch",
+          "simulatedOutput": "✓ Branch set to 'main'",
+          "explanation": "Matches GitHub's default branch name cleanly."
+        },
+        {
+          "type": "guided_terminal",
+          "title": "Task 4.2 — Attach GitHub Remote as origin",
+          "translation": "مهمة ٤.٢ — ربط رابط مستودع GitHub",
+          "task": "Link origin to https://github.com/alex/my-website.git",
+          "taskTranslation": "اربط origin برابط المستودع السحابي.",
+          "expectedCommand": "git remote add origin https://github.com/alex/my-website.git",
+          "acceptedAliases": [
+            "regex:^git\\s+remote\\s+add\\s+origin\\s+https://github\\.com/.+$"
+          ],
+          "chips": [
+            "git",
+            "remote",
+            "add",
+            "origin",
+            "https://github.com/alex/my-website.git"
+          ],
+          "simEffect": "remote",
+          "simulatedOutput": "✓ Remote 'origin' linked → https://github.com/alex/my-website.git",
+          "explanation": "Run once per project; verify anytime with 'git remote -v'."
+        },
+        {
+          "type": "guided_terminal",
+          "title": "Task 4.3 — First Push with Upstream Tracking (-u)",
+          "translation": "مهمة ٤.٣ — أول رفع إلى GitHub",
+          "task": "Push main to origin and remember the link using -u.",
+          "taskTranslation": "ارفع main إلى origin مع -u ليكفيك لاحقاً كتابة git push فقط.",
+          "expectedCommand": "git push -u origin main",
+          "acceptedAliases": [
+            "git push origin main",
+            "git push --set-upstream origin main"
+          ],
+          "chips": [
+            "git",
+            "push",
+            "-u",
+            "origin",
+            "main"
+          ],
+          "simEffect": "push",
+          "simulatedOutput": "To https://github.com/alex/my-website.git\n * [new branch] main -> main\n🚀 Live on GitHub!",
+          "explanation": "Future uploads only need: git add . → git commit -m \"msg\" → git push."
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "title": "5. Pulling, Cloning & .gitignore Shield",
+      "translation": "٥. السحب من GitHub والاستنساخ وحماية .gitignore",
+      "objective": "Clone remote repos, pull cloud edits down, and block sensitive/heavy files.",
+      "objectiveTranslation": "استنساخ المشاريع، سحب التعديلات السحابية، ومنع رفع الملفات السرية أو الضخمة.",
+      "blocks": [
+        {
+          "type": "guided_terminal",
+          "title": "Task 5.1 — Pull Online GitHub Edits",
+          "translation": "مهمة ٥.١ — اسحب التعديلات التي تمت من موقع GitHub",
+          "task": "Download and merge online edits from origin/main to your PC.",
+          "taskTranslation": "اسحب وادمج أحدث تعديلات GitHub لمجلدك المحلي.",
+          "expectedCommand": "git pull origin main",
+          "acceptedAliases": [
+            "git pull"
+          ],
+          "chips": [
+            "git",
+            "pull",
+            "origin",
+            "main"
+          ],
+          "simEffect": "pull",
+          "simulatedOutput": "Updating a1b2c3d..f9e8d7c\nFast-forward\n README.md | 6 ++++++\n☁️ → 💻 Synced!",
+          "explanation": "git pull = git fetch + git merge. Always pull before editing on another device!"
+        },
+        {
+          "type": "code_sandbox",
+          "title": "Live .gitignore Privacy Filter Sandbox",
+          "translation": "مختبر .gitignore التفاعلي المباشر",
+          "language": "gitignore",
+          "starterCode": "# Never push secrets or giant folders\n.env\n*.log\n# Add node_modules/ below to protect your repo!",
+          "experimentPrompt": "جرّب إضافة node_modules/ أو حذف .env وشاهد فوراً الملفات التي ستُرفع والمحجوبة.",
+          "solutionCode": ".env\n*.log\nnode_modules/\n.DS_Store",
+          "livePreview": true
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "title": "6. Interactive Command & Zone Mapper Challenge",
+      "translation": "٦. تحدي تصنيف أوامر ومفاهيم Git على المناطق الأربع",
+      "objective": "Classify 12 core Git commands and concepts into their exact operating zone with instant feedback.",
+      "objectiveTranslation": "صنّف أوامر ومفاهيم Git الأساسية إلى محطتها الصحيحة مع تغذية راجعة فورية.",
+      "blocks": [
+        {
+          "type": "mapper_lab",
+          "title": "Git 4-Zone Command Mapper",
+          "translation": "اختر الأمر ثم اضغط على المحطة المناسبة له",
+          "categories": [
+            {
+              "id": "work",
+              "label": "💻 Working Dir (جهازك)",
+              "color": "#3FB950"
+            },
+            {
+              "id": "stage",
+              "label": "📦 Staging Area (التجهيز)",
+              "color": "#D29922"
+            },
+            {
+              "id": "local",
+              "label": "🗂️ Local Repo (.git)",
+              "color": "#BC8CFF"
+            },
+            {
+              "id": "cloud",
+              "label": "☁️ GitHub Cloud (origin)",
+              "color": "#58A6FF"
+            }
+          ],
+          "items": [
+            {
+              "name": "git status",
+              "target": "work",
+              "why": "Inspects untracked and modified files in your Working Directory."
+            },
+            {
+              "name": "git diff",
+              "target": "work",
+              "why": "Shows unstaged line-by-line edits inside your Working Directory."
+            },
+            {
+              "name": ".gitignore",
+              "target": "work",
+              "why": "Prevents ignored local files in your Working Dir from ever being tracked."
+            },
+            {
+              "name": "git add .",
+              "target": "stage",
+              "why": "Moves modified/new files into the Staging Area."
+            },
+            {
+              "name": "git restore --staged <file>",
+              "target": "stage",
+              "why": "Safely removes a file from the Staging Area without deleting it from PC."
+            },
+            {
+              "name": "git commit -m \"msg\"",
+              "target": "local",
+              "why": "Seals staged files into a permanent snapshot inside your Local Repo (.git)."
+            },
+            {
+              "name": "git log --oneline",
+              "target": "local",
+              "why": "Reads the commit history stored inside your Local Repo."
+            },
+            {
+              "name": "git commit --amend",
+              "target": "local",
+              "why": "Edits the latest local commit message before pushing."
+            },
+            {
+              "name": "git push -u origin main",
+              "target": "cloud",
+              "why": "Uploads local commits to GitHub Cloud and sets upstream tracking."
+            },
+            {
+              "name": "git pull origin main",
+              "target": "cloud",
+              "why": "Downloads and merges remote commits from GitHub Cloud down to PC."
+            },
+            {
+              "name": "git clone <URL>",
+              "target": "cloud",
+              "why": "Copies an entire repository from GitHub Cloud to a new PC."
+            },
+            {
+              "name": "git remote add origin <URL>",
+              "target": "cloud",
+              "why": "Links your local repo to your GitHub Cloud URL under alias 'origin'."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "title": "7. Real-World Git Error Tickets & Rapid Cheat Sheet",
+      "translation": "٧. تشخيص أعطال Git الواقعية والبطاقة المرجعية",
+      "objective": "Diagnose real Git CLI errors like a pro and keep the pocket cheat sheet handy.",
+      "objectiveTranslation": "تشخيص أشهر رسائل خطأ Git عملياً مع بطاقة مرجعية سريعة.",
+      "blocks": [
+        {
+          "type": "scenario_walkthrough",
+          "title": "Ticket #1: ! [rejected] main -> main (fetch first)",
+          "translation": "تذكرة ١: رفض GitHub عملية git push!",
+          "problem": "You committed locally and ran 'git push', but GitHub rejected it because README.md was edited online.",
+          "problemTranslation": "حفظت تعديلك محلياً ورفعته، فرفض GitHub الرفع لأن هناك تعديلاً أحدث على الموقع غير موجود في جهازك.",
+          "diagnosisSteps": [
+            "Never blindly run 'git push --force' (it erases online commits!).",
+            "Run 'git pull origin main' to fetch and merge remote edits.",
+            "Resolve any same-line conflict if prompted, then run 'git push'."
+          ],
+          "bestDecision": "git pull origin main && git push",
+          "why": "Pulling first merges remote work cleanly before uploading your new commit."
+        },
+        {
+          "type": "scenario_walkthrough",
+          "title": "Ticket #2: Accidentally Staged .env Passwords",
+          "translation": "تذكرة ٢: أضفت ملف .env السري بالخطأ إلى Staging",
+          "problem": "You ran 'git add .' and noticed '.env' is green inside 'git status' before committing.",
+          "problemTranslation": "نفّذت git add . وانتبهت أن ملف كلمات السر .env دخل صندوق التجهيز قبل الحفظ.",
+          "diagnosisSteps": [
+            "Remove it from Staging WITHOUT deleting it from disk: git restore --staged .env",
+            "Add '.env' inside your .gitignore file so it is permanently shielded.",
+            "Stage .gitignore and commit safely."
+          ],
+          "bestDecision": "git restore --staged .env",
+          "why": "Keeps your secret keys intact on your computer while blocking them from GitHub."
+        },
+        {
+          "type": "external_lab",
+          "provider": "Upgraded Pro Workbench",
+          "title": "Launch Full Git ↔ GitHub Pro IDE Workbench",
+          "url": "git-github-lab.html",
+          "embedUrl": "git-github-lab.html",
+          "prompt": "افتح بيئة التطوير الافتراضية الكاملة (محرر ملفات + طرفية Git حية + سحابة GitHub + 8 مهام + 6 تذاكر أعطال)!"
+        },
+        {
+          "type": "cheat_sheet",
+          "title": "Git ↔ GitHub Rapid Pocket Matrix",
+          "translation": "البطاقة المرجعية السريعة لأوامر Git",
+          "commands": [
+            {
+              "cmd": "git status",
+              "desc": "Check file states (daily compass) — فحص الحالة"
+            },
+            {
+              "cmd": "git add .",
+              "desc": "Stage all modified/new files — تجهيز الكل"
+            },
+            {
+              "cmd": "git commit -m \"msg\"",
+              "desc": "Save local checkpoint — حفظ نسخة محلية"
+            },
+            {
+              "cmd": "git push",
+              "desc": "Upload commits to GitHub — رفع لـ GitHub"
+            },
+            {
+              "cmd": "git pull",
+              "desc": "Sync online edits down — سحب من GitHub"
+            },
+            {
+              "cmd": "git clone <URL>",
+              "desc": "Download repo to PC — استنساخ مستودع"
+            },
+            {
+              "cmd": "git restore --staged <file>",
+              "desc": "Unstage safely — إخراج من التجهيز"
+            },
+            {
+              "cmd": "git log --oneline",
+              "desc": "Compact commit history — عرض السجل"
+            }
+          ],
+          "mistakesToAvoid": [
+            "Pushing without staging and committing first.",
+            "Forgetting git pull before working after an online GitHub edit.",
+            "Committing .env secrets or node_modules/ without .gitignore."
+          ],
+          "nextSteps": [
+            "Open the Full Pro Workbench (git-github-lab.html) and complete all 8 Guided Missions.",
+            "Practice deploying a static HTML lab to GitHub Pages."
+          ]
+        }
+      ]
+    }
+  ],
+  "cheatSheet": {
+    "summary": "Golden loop: git add . → git commit -m \"msg\" → git push. Always git pull when syncing edits from GitHub.com.",
+    "items": [
+      {
+        "label": "Init",
+        "value": "git init",
+        "note": "Activate local .git tracking"
+      },
+      {
+        "label": "Status",
+        "value": "git status",
+        "note": "Safe read-only check"
+      },
+      {
+        "label": "Stage",
+        "value": "git add .",
+        "note": "PC → Staging"
+      },
+      {
+        "label": "Commit",
+        "value": "git commit -m \"msg\"",
+        "note": "Staging → Local Repo"
+      },
+      {
+        "label": "Push",
+        "value": "git push -u origin main",
+        "note": "Local Repo → GitHub"
+      },
+      {
+        "label": "Pull",
+        "value": "git pull origin main",
+        "note": "GitHub → PC"
+      },
+      {
+        "label": "Clone",
+        "value": "git clone <URL>",
+        "note": "Copy repo first time"
+      },
+      {
+        "label": "Unstage",
+        "value": "git restore --staged <file>",
+        "note": "Keep file safe on PC"
+      }
+    ]
+  }
+}

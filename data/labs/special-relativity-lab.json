@@ -1,0 +1,260 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "id": "special-relativity-lab",
+    "sectionId": "physics",
+    "sectionTitle": "Physics",
+    "title": "RelativityLab — Special Relativity Interactive Workbench",
+    "subtitle": "مختبر النسبية الخاصة التفاعلي: ساعة الضوء وتمدد الزمن، انكماش الطول وتحلل الميونات، مخطط مينكوفسكي، جمع السرعات النسبي، ومثلث الطاقة والزخم",
+    "mode": "SOURCE_STRICT",
+    "language": "bilingual",
+    "secondaryLanguage": "ar",
+    "estimatedMinutes": 45,
+    "tags": [
+      "physics",
+      "special-relativity",
+      "lorentz",
+      "minkowski",
+      "muon-decay",
+      "ap-physics"
+    ],
+    "coverImage": "assets/img/special-relativity-lab.webp"
+  },
+  "coverageChecklist": [
+    {
+      "sourceTopic": "Einstein Postulates I & II + Lorentz Factor γ = (1 - β²)^(-1/2) & Natural Units c = 1",
+      "coveredInStep": "step-1"
+    },
+    {
+      "sourceTopic": "Module 01: Einstein Light Clock, Proper vs Lab Time (Δt = γ·Δt₀), Pythagorean Derivation & Presets",
+      "coveredInStep": "step-1"
+    },
+    {
+      "sourceTopic": "Module 02: Length Contraction (L = L₀/γ), Transverse Invariance & Cosmic-Ray Muon Decay Duality",
+      "coveredInStep": "step-2"
+    },
+    {
+      "sourceTopic": "Module 03: Minkowski Spacetime Diagram, Scissoring Axes tan(θ)=β, Lorentz Matrix, 4 Presets & Invariant Δs²",
+      "coveredInStep": "step-3"
+    },
+    {
+      "sourceTopic": "Module 04: Relativistic Velocity Addition u = (v + u')/(1 + v·u'/c²), Galilean Failure & Hyperbolic Rapidity φ",
+      "coveredInStep": "step-4"
+    },
+    {
+      "sourceTopic": "Module 05: Relativistic Dynamics, E² = (p·c)² + (m₀·c²)², K = (γ-1)·m₀·c², Binomial Limit (1/2)m₀·v² & E-p Triangle",
+      "coveredInStep": "step-5"
+    }
+  ],
+  "steps": [
+    {
+      "id": "step-1",
+      "title": "1. Postulates & Einstein Light Clock (Time Dilation)",
+      "translation": "١. مسلّمتا أينشتاين وساعة الضوء وتمدد الزمن",
+      "objective": "Derive Δt = γ · Δt₀ geometrically from the photon light clock and distinguish proper time from coordinate time.",
+      "objectiveTranslation": "اشتقاق قانون تمدد الزمن هندسياً من ساعة الضوء والتمييز بين الزمن الذاتي (Proper Time) والزمن المختبري.",
+      "blocks": [
+        {
+          "type": "concept_card",
+          "title": "Two Postulates & Pythagorean Time Dilation",
+          "translation": "مسلّمتا النسبية الخاصة واشتقاق تمدد الزمن",
+          "bodyHtml": "<p><strong>Postulate I:</strong> Laws of physics are invariant in all inertial frames. <strong>Postulate II:</strong> Speed of light in vacuum is invariant (<code>c = 2.998 · 10⁸ m/s</code>, or <code>c = 1.000</code> in natural units). Inside a spaceship frame <code>S'</code>, a photon bounces vertically across mirror separation <code>L₀</code> in proper half-tick time <code>Δt₀/2 = L₀/c</code>. In lab frame <code>S</code> moving at relative speed <code>β = v/c</code>, the photon travels diagonal hypotenuse <code>D = c · (Δt/2) = γ · L₀</code> while the ship shifts horizontally by <code>Δx = v · (Δt/2)</code>.</p>",
+          "translationHtml": "<p><strong>المسلّمة الأولى:</strong> قوانين الفيزياء متماثلة في جميع الأطر القصورية. <strong>المسلّمة الثانية:</strong> سرعة الضوء في الفراغ ثابتة دائماً لجميع المراقبين. لأن الفوتون يقطع مساراً قطرياً أطول في إطار المختبر <code>S</code> بنفس السرعة <code>c</code>، فإن الزمن يتمدد بمعامل لورنتز <code>γ</code> لجميع العمليات الفيزيائية والبيولوجية وليس لساعات الضوء فقط.</p>",
+          "formulaHtml": "(c · Δt / 2)² = (v · Δt / 2)² + (c · Δt₀ / 2)²  ⇒  Δt = γ · Δt₀ ,   γ = (1 − β²)^(-1/2)",
+          "keyPoints": [
+            "Physical Presets: β = 0 (γ = 1.00), β = 0.60c (γ = 1.25), β = 0.80c (γ = 1.667), β = 0.866c (γ = 2.00), β = 0.98c (γ = 5.03).",
+            "Proper Time (Δt₀ or Δτ): Measured between two events occurring at the SAME spatial coordinate (Δx' = 0).",
+            "Misconception Fix: By Postulate I, mechanical, atomic, and biological clocks MUST dilate identically to the light clock."
+          ]
+        },
+        {
+          "type": "interactive_svg",
+          "title": "Geometric Right Triangles of Special Relativity",
+          "translation": "المثلثان القائمان في النسبية الخاصة (ساعة الضوء والطاقة-الزخم)",
+          "svgHtml": "<svg viewBox=\"0 0 680 220\" class=\"arch-svg\" xmlns=\"http://www.w3.org/2000/svg\">\n  <g class=\"svg-zone\" data-hotspot=\"0\"><polygon points=\"60,180 260,180 260,40\" class=\"zone-box\"/><text x=\"160\" y=\"202\" text-anchor=\"middle\" class=\"arrow-lbl\">v · Δt / 2</text><text x=\"295\" y=\"115\" text-anchor=\"middle\" class=\"arrow-lbl\">L₀ = c · Δt₀ / 2</text><text x=\"132\" y=\"96\" text-anchor=\"middle\" class=\"arrow-lbl\">D = c · Δt / 2</text><text x=\"180\" y=\"24\" text-anchor=\"middle\" class=\"zone-title\">Light Clock Triangle</text></g>\n  <g class=\"svg-zone\" data-hotspot=\"1\"><polygon points=\"410,180 610,180 410,40\" class=\"zone-box\"/><text x=\"510\" y=\"202\" text-anchor=\"middle\" class=\"arrow-lbl\">p · c = γ · β · m₀ · c²</text><text x=\"368\" y=\"115\" text-anchor=\"middle\" class=\"arrow-lbl\">E₀ = m₀ · c²</text><text x=\"542\" y=\"96\" text-anchor=\"middle\" class=\"arrow-lbl\">E = γ · m₀ · c²</text><text x=\"510\" y=\"24\" text-anchor=\"middle\" class=\"zone-title\">Energy-Momentum Triangle</text></g>\n</svg>",
+          "hotspots": [
+            {
+              "label": "Light Clock Triangle (Module 01)",
+              "detail": "Vertical leg L₀ = c·Δt₀/2, base Δx = v·Δt/2, hypotenuse D = c·Δt/2 = γ·L₀. Yields Δt = γ·Δt₀."
+            },
+            {
+              "label": "Energy-Momentum Triangle (Module 05)",
+              "detail": "Vertical leg E₀ = m₀·c², base p·c = γ·β·m₀·c², hypotenuse E = γ·m₀·c². Notice sin(θ) = (p·c)/E = β."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "title": "2. Length Contraction & Cosmic-Ray Muon Decay",
+      "translation": "٢. انكماش الطول وتحلل الميونات الكونية",
+      "objective": "Understand longitudinal-only contraction L = L₀ / γ and the frame duality explaining how cosmic muons reach sea level.",
+      "objectiveTranslation": "فهم انكماش الطول الموازي للحركة فقط وتكافؤ تفسير وصول الميونات لسطح الأرض في الإطارين.",
+      "blocks": [
+        {
+          "type": "concept_card",
+          "title": "Spacecraft & Hangar + Atmospheric Muon Duality",
+          "translation": "السفينة والحظيرة + ازدواجية الميونات الكونية",
+          "bodyHtml": "<p>Length contraction <code>L = L₀ / γ</code> occurs <strong>exclusively parallel</strong> to velocity (<code>Δx = Δx' / γ</code>), while transverse dimensions remain strictly invariant (<code>Δy' = Δy</code>). Measuring a moving rod requires recording both ends simultaneously (<code>Δt = 0</code> in S). For cosmic muons created at <code>H₀ = 10 km</code> with rest mean lifetime <code>τ₀ = 2.20 μs</code> (classical range <code>c · τ₀ ≈ 0.66 km</code>) moving at <code>β = 0.995c (γ ≈ 10)</code>:</p>",
+          "translationHtml": "<p>يحدث انكماش الطول فقط في اتجاه الحركة بينما تبقى الأبعاد العمودية ثابتة. في تجربة الميونات الكونية، يتفق المراقب الأرضي والميون على نفس نسبة البقاء تماماً لكن بتفسيرين متكاملين:</p>",
+          "formulaHtml": "L = L₀ / γ  |  Survival Fraction: P = exp(−H₀ / (γ · v · τ₀)) = exp(−H' / (v · τ₀))",
+          "keyPoints": [
+            "Earth Frame (S): Atmosphere is full H₀ = 10 km, but muon lifetime dilates to τ = γ · τ₀ = 22 μs.",
+            "Muon Rest Frame (S'): Muon lives only τ₀ = 2.2 μs, but atmosphere contracts to H' = H₀ / γ = 1.0 km.",
+            "Both frames predict the exact same invariant fraction of muons reaching the sea-level detector!"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "title": "3. Minkowski Spacetime Diagram & Simultaneity",
+      "translation": "٣. مخطط مينكوفسكي للزمكان ونسبية التزامن",
+      "objective": "Interpret scissoring axes tan(θ) = β, Lorentz transformations, light cones, and invariant interval Δs².",
+      "objectiveTranslation": "قراءة ميل محوري x' وct' نحو مخروط الضوء، وتصنيف الفواصل الزمكانية وحفظ السببية.",
+      "blocks": [
+        {
+          "type": "concept_card",
+          "title": "Scissoring Axes, Lorentz Matrix & Causality",
+          "translation": "انضمام المحاور نحو مخروط الضوء وحفظ السببية",
+          "bodyHtml": "<p>In frame <code>S'</code> moving at <code>β = v/c</code>, the <code>ct'</code>-axis (<code>x' = 0 ⇒ x = β · ct</code>) tilts clockwise by <code>θ = arctan(β)</code>, and the <code>x'</code>-axis (<code>ct' = 0 ⇒ ct = β · x</code>) tilts counter-clockwise by the same angle <code>θ</code>. The 45° Light Cone (<code>x = ±ct</code>) bisects both frames identically.</p>",
+          "translationHtml": "<p>يميل محورا الإطار المتحرك <code>x'</code> و<code>ct'</code> بتماثل نحو خط الضوء بزاوية <code>θ = arctan(β)</code>، ويبقى الفاصل الزمكاني <code>Δs²</code> ثابتاً لا يتغير بين الأطر.</p>",
+          "formulaHtml": "x' = γ · (x − β · c · t) ,   c · t' = γ · (c · t − β · x) ,   Δs² = (c · Δt)² − Δx² = (c · Δt')² − Δx'²",
+          "keyPoints": [
+            "Timelike (Δs² > 0): Causally connected inside Light Cone; time order is strictly invariant across all frames.",
+            "Lightlike / Null (Δs² = 0): Connected by a vacuum photon ray (|Δx| = |c · Δt|).",
+            "Spacelike (Δs² < 0): Outside Light Cone; observers disagree on time order (Relativity of Simultaneity) and no causal signal can connect A and B.",
+            "4 Classic Scenarios: Simultaneous in S (Δt=0), Simultaneous in S' (Δt'=0), Timelike Causal Pair, Lightlike Photon Ray."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "title": "4. Relativistic Velocity Addition & Rapidity",
+      "translation": "٤. جمع السرعات النسبي والسرعة الزائدية (Rapidity)",
+      "objective": "Compare Einstein velocity addition against Galilean addition and understand hyperbolic rapidity.",
+      "objectiveTranslation": "مقارنة جمع السرعات النسبي بجمع غاليليو وإثبات استحالة تجاوز سرعة الضوء.",
+      "blocks": [
+        {
+          "type": "concept_card",
+          "title": "Why 0.75c + 0.80c Equals 0.9688c, Never 1.55c",
+          "translation": "اشتقاق قانون جمع السرعات النسبي من تحويلات لورنتز",
+          "bodyHtml": "<p>Dividing differential Lorentz transforms <code>dx = γ · (dx' + v · dt')</code> by <code>dt = γ · (dt' + (v/c²) · dx')</code> cancels <code>γ</code> directly. Galilean addition (<code>u_gal = v + u'</code>) fails because it ignores the relativity-of-simultaneity term <code>(v/c²) · dx'</code> in the denominator. Even launching a laser beam (<code>u' = 1.00c</code>) from a ship at <code>v = 0.85c</code> yields exactly <code>u = 1.0000c</code>!</p>",
+          "translationHtml": "<p>بقسمة التفاضل <code>dx</code> على <code>dt</code> من تحويلات لورنتز ينتج قانون أينشتاين لجمع السرعات، والذي يحفظ الحد الأقصى لسرعة الضوء حتى عند إطلاق شعاع ليزر من سفينة متحركة.</p>",
+          "formulaHtml": "u = (v + u') / (1 + (v · u') / c²)  |  Rapidity: φ = artanh(β) ,  φ_total = φ₁ + φ₂",
+          "keyPoints": [
+            "Preset 1: 0.75c + 0.80c → Galilean 1.55c (Illegal), Relativistic 0.9688c.",
+            "Preset 2: 0.90c + 0.90c → Relativistic 0.9945c.",
+            "Preset 3: Laser Beam (0.85c + 1.00c) → Exactly 1.0000c.",
+            "Preset 4: Backward Launch (0.80c + (-0.50c)) → Relativistic 0.5000c.",
+            "Hyperbolic Rapidity φ = artanh(β) makes collinear Lorentz boosts linearly additive."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "title": "5. Relativistic Dynamics & Energy-Momentum Triangle",
+      "translation": "٥. الديناميكا النسبية ومثلث الطاقة والزخم",
+      "objective": "Master relativistic momentum, total & kinetic energy, low-speed binomial limit, and the massless photon case.",
+      "objectiveTranslation": "إتقان الزخم النسبي والطاقة الكلية والحركية واستعادة القانون الكلاسيكي عند السرعات البطيئة.",
+      "blocks": [
+        {
+          "type": "concept_card",
+          "title": "Invariant Rest Mass m₀, Kinetic Energy & E-p Geometry",
+          "translation": "الكتلة السكونية الثابتة ومثلث الطاقة والزخم",
+          "bodyHtml": "<p>Modern physics uses invariant rest mass <code>m₀</code> (not 'relativistic mass'). Total energy is <code>E = γ · m₀ · c²</code>, momentum is <code>p = γ · m₀ · v</code>, and kinetic energy is <code>K = (γ − 1) · m₀ · c²</code> (note: <code>(1/2) · γ · m₀ · v²</code> is <strong>FALSE</strong>!). Expanding <code>γ = (1 − β²)^(-1/2) ≈ 1 + (1/2) · β² + (3/8) · β⁴</code> recovers classical <code>K ≈ (1/2) · m₀ · v²</code> for <code>β ≪ 1</code>. For a massless photon (<code>m₀ = 0</code>), <code>E = p · c</code>.</p>",
+          "translationHtml": "<p>تستخدم الفيزياء الحديثة الكتلة السكونية الثابتة <code>m₀</code>. الطاقة الحركية النسبية هي الفرق بين الطاقة الكلية والطاقة السكونية، وتؤول عبر مفكوك ذي الحدين عند السرعات الصغيرة إلى الصيغة الكلاسيكية <code>(1/2) · m₀ · v²</code>. أما للفوتون عديم الكتلة فتصبح العلاقة <code>E = p · c</code>.</p>",
+          "formulaHtml": "E² = (p · c)² + (m₀ · c²)²  |  K = (γ − 1) · m₀ · c² ≈ (1/2) · m₀ · v² + (3/8) · m₀ · v⁴ / c²",
+          "keyPoints": [
+            "At Rest (β = 0): E = E₀ = m₀ · c², p = 0, K = 0.",
+            "Threshold β = 0.866c (γ = 2): Kinetic energy equals Rest Energy (K = E₀).",
+            "Massless Photon (m₀ = 0): β = 1.00c, sin(θ) = (p · c)/E = 1, E = p · c.",
+            "Asymptote at β = 1: Momentum and kinetic energy diverge to infinity, forbidding massive particles from reaching c."
+          ]
+        },
+        {
+          "type": "cheat_sheet",
+          "title": "Special Relativity Formula Reference",
+          "translation": "البطاقة المرجعية لمعادلات النسبية الخاصة",
+          "commands": [
+            {
+              "cmd": "γ = (1 − β²)^(-1/2)",
+              "desc": "Lorentz factor (β = v/c)"
+            },
+            {
+              "cmd": "Δt = γ · Δt₀",
+              "desc": "Time dilation (Δt₀ = proper time)"
+            },
+            {
+              "cmd": "L = L₀ / γ",
+              "desc": "Longitudinal length contraction"
+            },
+            {
+              "cmd": "Δs² = (c · Δt)² − Δx²",
+              "desc": "Invariant spacetime interval"
+            },
+            {
+              "cmd": "u = (v + u') / (1 + v · u' / c²)",
+              "desc": "Einstein velocity addition"
+            },
+            {
+              "cmd": "E² = (p · c)² + (m₀ · c²)²",
+              "desc": "Energy-momentum dispersion relation"
+            },
+            {
+              "cmd": "K = (γ − 1) · m₀ · c²",
+              "desc": "Relativistic kinetic energy (low-v limit: (1/2) · m₀ · v²)"
+            }
+          ],
+          "mistakesToAvoid": [
+            "Never write K = (1/2) · γ · m₀ · v² — always use K = (γ − 1) · m₀ · c².",
+            "Length contraction never shrinks transverse dimensions perpendicular to motion.",
+            "Never confuse spacelike non-simultaneity with causality violation (timelike order is invariant)."
+          ],
+          "nextSteps": [
+            "Practice linking Minkowski diagrams with numerical Lorentz transformations.",
+            "Explore relativistic Doppler shift and 4-momentum conservation in collisions."
+          ]
+        }
+      ]
+    }
+  ],
+  "cheatSheet": {
+    "summary": "All Special Relativity effects stem from invariant c: γ = (1 - β²)^(-1/2), Δt = γ·Δt₀, L = L₀/γ, Δs² = (c·Δt)² - Δx², E² = (p·c)² + (m₀·c²)².",
+    "items": [
+      {
+        "label": "Lorentz Factor",
+        "value": "γ = (1 − β²)^(-1/2)",
+        "note": "β = v/c"
+      },
+      {
+        "label": "Time Dilation",
+        "value": "Δt = γ · Δt₀",
+        "note": "Moving clocks run slow"
+      },
+      {
+        "label": "Length Contraction",
+        "value": "L = L₀ / γ",
+        "note": "Parallel to motion only"
+      },
+      {
+        "label": "Spacetime Interval",
+        "value": "Δs² = (c · Δt)² − Δx²",
+        "note": ">0 timelike, =0 null, <0 spacelike"
+      },
+      {
+        "label": "Velocity Addition",
+        "value": "u = (v + u') / (1 + v · u' / c²)",
+        "note": "Never exceeds c"
+      },
+      {
+        "label": "E-p Relation",
+        "value": "E² = (p · c)² + (m₀ · c²)²",
+        "note": "sin(θ) = p·c / E = β"
+      }
+    ]
+  }
+}

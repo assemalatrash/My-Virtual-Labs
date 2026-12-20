@@ -1,0 +1,542 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "id": "osi-model-7-layer-lab",
+    "sectionId": "cybersecurity",
+    "sectionTitle": "Networking & Cybersecurity",
+    "title": "OSI Model 7-Layer Virtual Lab & NOC Simulator",
+    "subtitle": "مختبر نموذج OSI ذي الطبقات السبع: معمارية الطبقات، محاكاة التغليف عبر 15 خطوة، تصنيف 28 بروتوكولاً وجهازاً، و10 تذاكر أعطال شبكية",
+    "mode": "SOURCE_STRICT",
+    "language": "bilingual",
+    "secondaryLanguage": "ar",
+    "estimatedMinutes": 50,
+    "tags": [
+      "networking",
+      "osi-model",
+      "cybersecurity",
+      "tcp-ip",
+      "encapsulation",
+      "troubleshooting"
+    ],
+    "coverImage": "assets/img/osi-model-7-layer-lab.webp"
+  },
+  "coverageChecklist": [
+    {
+      "sourceTopic": "Module 1: Complete 7-Layer Architecture, PDUs, Addressing, Protocols, Devices, 3 Mnemonics & TCP/IP Mapping",
+      "coveredInStep": "step-1"
+    },
+    {
+      "sourceTopic": "Module 2: 15-Step Encapsulation (L7→L1) & Decapsulation (L1→L7) across HTTPS/SMTP/UDP + L2 Header & FCS Trailer Rule",
+      "coveredInStep": "step-2"
+    },
+    {
+      "sourceTopic": "Module 3: Full 28-Item Protocol, PDU & Hardware Classification Mapper",
+      "coveredInStep": "step-3"
+    },
+    {
+      "sourceTopic": "Module 4: All 10 Real-World NOC Troubleshooting Tickets (DNS, No-Carrier, Default Gateway, Port 443, CRC/FCS, EBCDIC, STP Loop, RPC Checkpoints, ARP, Hub Collisions)",
+      "coveredInStep": "step-4"
+    },
+    {
+      "sourceTopic": "1-Page Rapid Exam Reference Matrix Cheat Sheet",
+      "coveredInStep": "step-5"
+    }
+  ],
+  "steps": [
+    {
+      "id": "step-1",
+      "title": "1. The 7-Layer OSI Architecture, Mnemonics & TCP/IP",
+      "translation": "١. معمارية طبقات OSI السبع وحيل الحفظ ومقارنة TCP/IP",
+      "objective": "Master all 7 layers, their PDUs, addressing, protocols, hardware, mnemonics, and mapping to the 4-layer TCP/IP model.",
+      "objectiveTranslation": "إتقان الطبقات السبع ووحدات البيانات (PDU) والعنونة والبروتوكولات والأجهزة ومقارنتها بنموذج TCP/IP.",
+      "blocks": [
+        {
+          "type": "concept_card",
+          "title": "Memory Tricks & OSI vs. TCP/IP Suite",
+          "translation": "حيل الحفظ الذكية ومقارنة OSI مع TCP/IP",
+          "bodyHtml": "<p>Layers 7–5 are <strong>Upper/Host Software Layers</strong> (PDU: <code>Data</code>); Layers 4–1 are <strong>Lower Data Transport Layers</strong> (<code>Segment/Datagram</code> → <code>Packet</code> → <code>Frame</code> → <code>Bits</code>). In the 4-Layer TCP/IP model: OSI L5–L7 merge into <strong>Application</strong>, L4 stays <strong>Transport</strong>, L3 is <strong>Internet</strong>, and L1–L2 merge into <strong>Network Access / Link</strong>.</p>",
+          "translationHtml": "<p>الطبقات 7 إلى 5 هي طبقات التطبيقات (PDU = Data)، والطبقات 4 إلى 1 هي طبقات النقل والشبكة والربط والفيزياء. وفي نموذج TCP/IP تندمج L5–L7 في Application وL1–L2 في Network Access.</p>",
+          "keyPoints": [
+            "L1→L7 Mnemonic: Please Do Not Throw Sausage Pizza Away.",
+            "L7→L1 Mnemonic: All People Seem To Need Data Processing.",
+            "PDU Trick (L7→L1): Don't Some People Fear Birthdays (Data, Segments, Packets, Frames, Bits).",
+            "Key Exam Traps: Chrome is NOT Layer 7 (HTTP/DNS are!); Hubs are L1; Switches/NICs/ARP are L2; Routers/ICMP(ping) are L3."
+          ]
+        },
+        {
+          "type": "interactive_svg",
+          "title": "Interactive 7-Layer OSI Stack Explorer",
+          "translation": "اضغط على أي طبقة لاستعراض وظيفتها وأجهزتها وملاحظاتها المهمة",
+          "svgHtml": "<svg viewBox=\"0 0 700 300\" class=\"arch-svg\" xmlns=\"http://www.w3.org/2000/svg\">\n  <g class=\"svg-zone\" data-hotspot=\"0\"><rect x=\"30\" y=\"12\" width=\"640\" height=\"34\" rx=\"8\" class=\"zone-box\"/><text x=\"350\" y=\"34\" text-anchor=\"middle\" class=\"arrow-lbl\">L7 Application (Data) — HTTP/HTTPS, DNS, DHCP, SSH, FTP, SMTP, SNMP</text></g>\n  <g class=\"svg-zone\" data-hotspot=\"1\"><rect x=\"30\" y=\"52\" width=\"640\" height=\"34\" rx=\"8\" class=\"zone-box\"/><text x=\"350\" y=\"74\" text-anchor=\"middle\" class=\"arrow-lbl\">L6 Presentation (Data) — SSL/TLS, ASCII/UTF-8, JPEG/MPEG, GZIP</text></g>\n  <g class=\"svg-zone\" data-hotspot=\"2\"><rect x=\"30\" y=\"92\" width=\"640\" height=\"34\" rx=\"8\" class=\"zone-box\"/><text x=\"350\" y=\"114\" text-anchor=\"middle\" class=\"arrow-lbl\">L5 Session (Data) — NetBIOS, RPC, SIP, Dialog Control &amp; Checkpoints</text></g>\n  <g class=\"svg-zone\" data-hotspot=\"3\"><rect x=\"30\" y=\"132\" width=\"640\" height=\"34\" rx=\"8\" class=\"zone-box\"/><text x=\"350\" y=\"154\" text-anchor=\"middle\" class=\"arrow-lbl\">L4 Transport (Segment/Datagram) — TCP, UDP, Ports 0-65535, 3-Way Handshake</text></g>\n  <g class=\"svg-zone\" data-hotspot=\"4\"><rect x=\"30\" y=\"172\" width=\"640\" height=\"34\" rx=\"8\" class=\"zone-box\"/><text x=\"350\" y=\"194\" text-anchor=\"middle\" class=\"arrow-lbl\">L3 Network (Packet) — IPv4/IPv6, ICMP (ping), OSPF/BGP, Routers</text></g>\n  <g class=\"svg-zone\" data-hotspot=\"5\"><rect x=\"30\" y=\"212\" width=\"640\" height=\"34\" rx=\"8\" class=\"zone-box\"/><text x=\"350\" y=\"234\" text-anchor=\"middle\" class=\"arrow-lbl\">L2 Data Link (Frame + FCS) — Ethernet 802.3, MAC, ARP, VLAN/STP, Switches</text></g>\n  <g class=\"svg-zone\" data-hotspot=\"6\"><rect x=\"30\" y=\"252\" width=\"640\" height=\"34\" rx=\"8\" class=\"zone-box\"/><text x=\"350\" y=\"274\" text-anchor=\"middle\" class=\"arrow-lbl\">L1 Physical (Bits 1s &amp; 0s) — Cat6/Fiber/RF, Hubs, Repeaters, Voltage</text></g>\n</svg>",
+          "hotspots": [
+            {
+              "label": "L7 Application (Data)",
+              "detail": "URI/Domain addressing. Protocols: HTTP/HTTPS (80/443), DNS (53), DHCP (67/68), SSH (22), Telnet (23), FTP (20/21), SMTP (25), SNMP (161/162). Devices: NGFW, WAF, L7 Load Balancer."
+            },
+            {
+              "label": "L6 Presentation (Data)",
+              "detail": "3 Keywords: Translation (ASCII/UTF-8/EBCDIC), Encryption (SSL/TLS), Compression (GZIP, JPEG, MPEG)."
+            },
+            {
+              "label": "L5 Session (Data)",
+              "detail": "3 Keywords: Dialog Control (simplex/half/full-duplex), Checkpoints (sync), Session Establishment/Teardown. Protocols: NetBIOS, RPC, SIP, PPTP/L2TP."
+            },
+            {
+              "label": "L4 Transport (Segment/Datagram)",
+              "detail": "Port Numbers (0–65535). TCP (reliable, 3-way handshake SYN/SYN-ACK/ACK, flow control windowing → Segment) vs UDP (connectionless, fast → Datagram)."
+            },
+            {
+              "label": "L3 Network (Packet)",
+              "detail": "Logical IPv4/IPv6 addressing & inter-network routing. Protocols: IP, ICMP (ping/traceroute), OSPF, BGP, EIGRP, IPsec, NAT. Devices: Routers, L3 Switches."
+            },
+            {
+              "label": "L2 Data Link (Frame)",
+              "detail": "48-bit MAC addressing & LAN switching. LLC (802.2) + MAC (802.3/802.11) sublayers. ONLY layer adding BOTH Header (MAC) + Trailer (FCS/CRC-32). Protocols: Ethernet, Wi-Fi, ARP, VLAN 802.1Q, STP. Devices: Switches, Bridges, NIC, WAP."
+            },
+            {
+              "label": "L1 Physical (Bits)",
+              "detail": "Raw 1s & 0s via electrical voltages, light pulses, RF. Cat5e/Cat6 RJ-45, Fiber SMF/MMF. Devices: Hubs (multiport repeaters — one giant collision domain), Repeaters, Modems."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "title": "2. 15-Step Packet Encapsulation & Decapsulation",
+      "translation": "٢. محاكاة التغليف وفك التغليف عبر 15 خطوة",
+      "objective": "Trace how headers & trailers wrap top-down (L7→L1) on the sender and unwrap bottom-up (L1→L7) on the receiver.",
+      "objectiveTranslation": "تتبّع إضافة الترويسات والتذييلات من الأعلى للأسفل عند المرسل ثم نزعها من الأسفل للأعلى عند المستقبل.",
+      "blocks": [
+        {
+          "type": "concept_card",
+          "title": "3 Transmission Scenarios & Golden Layer 2 Rule",
+          "translation": "سيناريوهات النقل الثلاثة والقاعدة الذهبية للطبقة الثانية",
+          "bodyHtml": "<p><strong>Encapsulation (Sender L7 → L1):</strong> L7 creates App Data → L6 encrypts/compresses → L5 tags Session ID → L4 prepends TCP/UDP Port Header (<strong>Segment/Datagram</strong>) → L3 prepends Src/Dst IP Header (<strong>Packet</strong>) → L2 wraps with <strong>MAC Header + FCS CRC-32 Trailer</strong> (<strong>Frame</strong>) → L1 serializes to <strong>Bits</strong> on fiber/copper/RF. <strong>Decapsulation (Receiver L1 → L7)</strong> reverses every step, verifying FCS CRC-32, Dst MAC, Dst IP, and Dst Port.</p>",
+          "translationHtml": "<p>في التغليف (المرسل) تُضاف الترويسات من الطبقة 7 حتى الطبقة 1، وتنفرد <strong>الطبقة الثانية (Data Link)</strong> بإضافة ترويسة MAC في البداية وتذييل FCS/CRC-32 في النهاية. وفي فك التغليف (المستقبل) تُفحص وتُنزع بالترتيب المعاكس.</p>",
+          "keyPoints": [
+            "Scenario 1 (HTTPS): TCP Port 443, TLS 1.3 + GZIP, Segment → Packet → Frame → Bits.",
+            "Scenario 2 (SMTP Email): TCP Port 25, MIME Base64 + STARTTLS, Segment.",
+            "Scenario 3 (Live Video Stream): UDP Port 5004 (RTP/RTSP), H.264/AAC, Connectionless Datagram (no handshake/ACKs)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "title": "3. Interactive 28-Item Protocol, PDU & Hardware Mapper",
+      "translation": "٣. تحدي تصنيف 28 بروتوكولاً وجهازاً ومفهوماً على طبقات OSI",
+      "objective": "Classify every high-yield protocol, PDU, and device into its exact OSI layer (L7–L1).",
+      "objectiveTranslation": "صنّف جميع البروتوكولات والأجهزة ووحدات البيانات إلى طبقتها الدقيقة.",
+      "blocks": [
+        {
+          "type": "mapper_lab",
+          "title": "OSI 7-Layer Complete Exam Pool Mapper (28 Items)",
+          "translation": "اختر العنصر ثم اضغط على الطبقة الصحيحة (L7–L1)",
+          "categories": [
+            {
+              "id": "7",
+              "label": "L7 Application (Data)",
+              "color": "#F43F5E"
+            },
+            {
+              "id": "6",
+              "label": "L6 Presentation (Data)",
+              "color": "#F97316"
+            },
+            {
+              "id": "5",
+              "label": "L5 Session (Data)",
+              "color": "#F59E0B"
+            },
+            {
+              "id": "4",
+              "label": "L4 Transport (Segment/Datagram)",
+              "color": "#10B981"
+            },
+            {
+              "id": "3",
+              "label": "L3 Network (Packet)",
+              "color": "#06B6D4"
+            },
+            {
+              "id": "2",
+              "label": "L2 Data Link (Frame)",
+              "color": "#6366F1"
+            },
+            {
+              "id": "1",
+              "label": "L1 Physical (Bits)",
+              "color": "#A855F7"
+            }
+          ],
+          "items": [
+            {
+              "name": "HTTP / HTTPS",
+              "target": "7",
+              "why": "Web application services at Layer 7."
+            },
+            {
+              "name": "DNS (Port 53)",
+              "target": "7",
+              "why": "Resolves domain names to IP addresses at Layer 7."
+            },
+            {
+              "name": "DHCP",
+              "target": "7",
+              "why": "Assigns IP configuration automatically at Layer 7."
+            },
+            {
+              "name": "SSH & FTP",
+              "target": "7",
+              "why": "Remote CLI and file transfer protocols at Layer 7."
+            },
+            {
+              "name": "SSL / TLS Encryption",
+              "target": "6",
+              "why": "Encryption/decryption tested at Layer 6 (Presentation)."
+            },
+            {
+              "name": "JPEG / MPEG / ASCII",
+              "target": "6",
+              "why": "Character encoding and media codecs belong to Layer 6."
+            },
+            {
+              "name": "GZIP Compression",
+              "target": "6",
+              "why": "Payload compression occurs at Layer 6."
+            },
+            {
+              "name": "NetBIOS & RPC",
+              "target": "5",
+              "why": "Application dialog sessions at Layer 5."
+            },
+            {
+              "name": "Dialog Checkpoints",
+              "target": "5",
+              "why": "Synchronization checkpoints belong to Layer 5."
+            },
+            {
+              "name": "SIP (VoIP Session)",
+              "target": "5",
+              "why": "Sets up and tears down VoIP call sessions at Layer 5."
+            },
+            {
+              "name": "TCP & UDP",
+              "target": "4",
+              "why": "Core reliable and connectionless Layer 4 Transport protocols."
+            },
+            {
+              "name": "PDU: Segment / Datagram",
+              "target": "4",
+              "why": "TCP Segments and UDP Datagrams are Layer 4 PDUs."
+            },
+            {
+              "name": "Port Numbers (80, 443)",
+              "target": "4",
+              "why": "Process multiplexing uses Port Numbers at Layer 4."
+            },
+            {
+              "name": "3-Way Handshake & Flow Control",
+              "target": "4",
+              "why": "SYN/SYN-ACK/ACK and windowing happen at Layer 4."
+            },
+            {
+              "name": "Router",
+              "target": "3",
+              "why": "Routes Packets across networks using IP at Layer 3."
+            },
+            {
+              "name": "ICMP (ping / traceroute)",
+              "target": "3",
+              "why": "Layer 3 diagnostics protocol."
+            },
+            {
+              "name": "PDU: Packet",
+              "target": "3",
+              "why": "Official PDU of Layer 3 (Network)."
+            },
+            {
+              "name": "IPv4 / IPv6 & OSPF / BGP",
+              "target": "3",
+              "why": "Logical IP addressing and dynamic routing at Layer 3."
+            },
+            {
+              "name": "Layer 3 Multilayer Switch",
+              "target": "3",
+              "why": "Hardware-accelerated inter-VLAN IP routing at Layer 3."
+            },
+            {
+              "name": "Layer 2 Switch & Bridge",
+              "target": "2",
+              "why": "Forward Frames using MAC address tables at Layer 2."
+            },
+            {
+              "name": "PDU: Frame (+ FCS Trailer)",
+              "target": "2",
+              "why": "Layer 2 PDU with MAC header and FCS CRC-32 trailer."
+            },
+            {
+              "name": "ARP (IP → MAC)",
+              "target": "2",
+              "why": "Resolves IP to MAC on local LAN at Layer 2."
+            },
+            {
+              "name": "MAC Address (48-bit Hex)",
+              "target": "2",
+              "why": "Physical hardware addressing at Layer 2 MAC sublayer."
+            },
+            {
+              "name": "Ethernet (802.3) & VLAN (802.1Q)",
+              "target": "2",
+              "why": "Wired LAN framing, VLAN tagging, and STP at Layer 2."
+            },
+            {
+              "name": "Hub & Repeater",
+              "target": "1",
+              "why": "Unintelligent bit repeaters in one collision domain at Layer 1."
+            },
+            {
+              "name": "PDU: Bits (1s & 0s)",
+              "target": "1",
+              "why": "Raw binary bitstream at Layer 1."
+            },
+            {
+              "name": "Cat6 Copper & Fiber Optic Cable",
+              "target": "1",
+              "why": "Physical transmission media at Layer 1."
+            },
+            {
+              "name": "Voltage Levels & RF Signals",
+              "target": "1",
+              "why": "Electrical, optical, and radio modulation at Layer 1."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "title": "4. Real-World NOC Troubleshooting Lab (All 10 Tickets)",
+      "translation": "٤. مختبر تشخيص الأعطال الشبكية الواقعية (10 تذاكر NOC)",
+      "objective": "Diagnose all 10 classic network failures by identifying the failing OSI layer, PDU, and root cause.",
+      "objectiveTranslation": "تشخيص التذاكر العشر الواقعية وتحديد الطبقة المعطلة ووحدة البيانات والسبب الجذري.",
+      "blocks": [
+        {
+          "type": "scenario_walkthrough",
+          "title": "Ticket #01: Ping 8.8.8.8 Works, Domain Fails",
+          "translation": "تذكرة ١: نجاح ping 8.8.8.8 وفشل فتح المواقع بالاسم",
+          "problem": "ping 8.8.8.8 succeeds (0% loss) but ping www.google.com returns 'Unknown host'.",
+          "problemTranslation": "الاتصال عبر الـ IP يعمل لكن حل أسماء النطاقات يفشل.",
+          "diagnosisSteps": [
+            "Ping 8.8.8.8 proves L1, L2, and L3 work.",
+            "Domain-to-IP translation is DNS (Port 53)."
+          ],
+          "bestDecision": "Layer 7 (Application) • PDU: Data — DNS Failure",
+          "why": "DNS operates at Layer 7."
+        },
+        {
+          "type": "scenario_walkthrough",
+          "title": "Ticket #02: Network Cable Unplugged / NO-CARRIER",
+          "translation": "تذكرة ٢: انطفاء لمبة المنفذ وظهور NO-CARRIER",
+          "problem": "ethtool shows Link detected: no and NIC/Switch LEDs are completely dark.",
+          "problemTranslation": "لا توجد إشارة كهربائية أو ضوئية نهائياً على المنفذ.",
+          "diagnosisSteps": [
+            "Check patch cable, RJ-45 connector, or SFP transceiver."
+          ],
+          "bestDecision": "Layer 1 (Physical) • PDU: Bits — Severed/Unplugged Cable",
+          "why": "No physical carrier signal is always Layer 1."
+        },
+        {
+          "type": "scenario_walkthrough",
+          "title": "Ticket #03: Local LAN Pings Work, External Subnets Fail",
+          "translation": "تذكرة ٣: نجاح الاتصال داخل الشبكة المحلية وفشله خارجها",
+          "problem": "ipconfig shows Default Gateway: 0.0.0.0. Same-subnet ping works; external 10.20.30.10 fails.",
+          "problemTranslation": "البوابة الافتراضية مفقودة (0.0.0.0) فينجح الاتصال المحلي ويفشل الخارجي.",
+          "diagnosisSteps": [
+            "Same-subnet uses L2 Switch.",
+            "Cross-subnet routing requires a L3 Default Gateway Router."
+          ],
+          "bestDecision": "Layer 3 (Network) • PDU: Packet — Missing Default Gateway",
+          "why": "Routers route Packets between subnets at Layer 3."
+        },
+        {
+          "type": "scenario_walkthrough",
+          "title": "Ticket #04: Ping & HTTP (80) Work, HTTPS (443) Refused",
+          "translation": "تذكرة ٤: نجاح ping والمنفذ 80 ورفض المنفذ 443",
+          "problem": "nc -zv 10.0.0.50 80 succeeds, but port 443 returns TCP Connection refused.",
+          "problemTranslation": "جدار الحماية يحجب منفذ TCP رقم 443 فقط.",
+          "diagnosisSteps": [
+            "TCP/UDP Port numbers belong to Transport layer."
+          ],
+          "bestDecision": "Layer 4 (Transport) • PDU: Segment — Firewall Blocking TCP Port 443",
+          "why": "Port filtering and TCP handshakes are Layer 4."
+        },
+        {
+          "type": "scenario_walkthrough",
+          "title": "Ticket #05: Switch Port Logs 14,285 CRC / FCS Errors",
+          "translation": "تذكرة ٥: ارتفاع أخطاء CRC / FCS على منفذ السويتش",
+          "problem": "show interfaces Gi0/12 displays massive CRC input errors on Ethernet frames.",
+          "problemTranslation": "أخطاء تحقق CRC في تذييل FCS للإطارات على السويتش.",
+          "diagnosisSteps": [
+            "CRC is verified against the Layer 2 FCS trailer (or duplex mismatch)."
+          ],
+          "bestDecision": "Layer 2 (Data Link) • PDU: Frame — FCS/CRC Corruption or Duplex Mismatch",
+          "why": "Layer 2 frames carry the FCS CRC-32 error-detection trailer."
+        },
+        {
+          "type": "scenario_walkthrough",
+          "title": "Ticket #06: Garbled Mainframe Text (EBCDIC vs UTF-8)",
+          "translation": "تذكرة ٦: وصول البيانات سليمة لكنها رموز غير مفهومة",
+          "problem": "Zero packet loss, but mainframe EBCDIC bytes fail Linux UTF-8 parser.",
+          "problemTranslation": "اختلاف ترميز الأحرف بين EBCDIC وUTF-8.",
+          "diagnosisSteps": [
+            "Character translation/formatting is Presentation layer."
+          ],
+          "bestDecision": "Layer 6 (Presentation) • PDU: Data — Character Encoding Mismatch",
+          "why": "Layer 6 handles translation, compression, and encryption."
+        },
+        {
+          "type": "scenario_walkthrough",
+          "title": "Ticket #07: Broadcast Storm & MAC Flapping on Switch",
+          "translation": "تذكرة ٧: عاصفة بث وتجمد الشبكة المحلية بعد توصيل كابل دائري",
+          "problem": "Switch CPU hits 99% with MACFLAP_NOTIF between Gi0/1 and Gi0/2 because STP is disabled.",
+          "problemTranslation": "توصيل منفذين ببعضهما دون تفعيل STP يسبب حلقة بث لا نهائية.",
+          "diagnosisSteps": [
+            "Enable Spanning Tree Protocol (STP) to block redundant L2 loops."
+          ],
+          "bestDecision": "Layer 2 (Data Link) • PDU: Frame — Switching Loop (STP Disabled)",
+          "why": "Broadcast frames loop endlessly at Layer 2 without STP."
+        },
+        {
+          "type": "scenario_walkthrough",
+          "title": "Ticket #08: RPC Database Sync Restarts from 0% (Checkpoint Lost)",
+          "translation": "تذكرة ٨: فشل استئناف نقل قاعدة بيانات RPC من نقطة التحقق",
+          "problem": "RPC Session ID dialog state lost and checkpoint token expired at 85%.",
+          "problemTranslation": "انقطاع حالة الجلسة وفشل نقطة الاستئناف (Checkpoint).",
+          "diagnosisSteps": [
+            "RPC, Session ID, dialog state, and checkpoints identify Layer 5."
+          ],
+          "bestDecision": "Layer 5 (Session) • PDU: Data — Session Checkpoint & Dialog Failure",
+          "why": "Layer 5 manages dialog control and sync checkpoints."
+        },
+        {
+          "type": "scenario_walkthrough",
+          "title": "Ticket #09: Incomplete ARP Entry (00-00-00-00-00-00)",
+          "translation": "تذكرة ٩: فشل اكتشاف عنوان MAC للبوابة عبر ARP",
+          "problem": "arp -a shows 192.168.1.1 mapped to 00-00-00-00-00-00 invalid.",
+          "problemTranslation": "الجهاز يعرف الـ IP لكنه يعجز عن معرفة عنوان MAC عبر ARP.",
+          "diagnosisSteps": [
+            "ARP resolves L3 IP → L2 MAC so Ethernet Frames can be built."
+          ],
+          "bestDecision": "Layer 2 (Data Link) • PDU: Frame — ARP Resolution Failure",
+          "why": "ARP operates at Layer 2 on the local broadcast domain."
+        },
+        {
+          "type": "scenario_walkthrough",
+          "title": "Ticket #10: Legacy Hub Causes 4,821 Collisions",
+          "translation": "تذكرة ١٠: تصادمات ضخمة بسبب استخدام Hub قديم",
+          "problem": "12 PCs on a 10BASE-T multiport Hub suffer constant half-duplex CSMA/CD collisions.",
+          "problemTranslation": "الموزّع Hub يكرر البتات لكل المنافذ في نطاق تصادم واحد.",
+          "diagnosisSteps": [
+            "Replace the Layer 1 Hub with a Layer 2 Switch (each port = own collision domain)."
+          ],
+          "bestDecision": "Layer 1 (Physical) • PDU: Bits — Shared Hub Collision Domain",
+          "why": "Hubs are Layer 1 multiport repeaters with zero MAC/IP intelligence."
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "title": "5. 1-Page OSI Rapid Reference Matrix",
+      "translation": "٥. مصفوفة المراجعة السريعة لنموذج OSI",
+      "objective": "Review the condensed 7-layer OSI cheat sheet for rapid recall.",
+      "objectiveTranslation": "مراجعة مركّزة لجميع طبقات OSI ووحداتها وأجهزتها.",
+      "blocks": [
+        {
+          "type": "cheat_sheet",
+          "title": "OSI 7-Layer Rapid Matrix",
+          "translation": "ملخص طبقات OSI السبع",
+          "commands": [
+            {
+              "cmd": "L7 Application → Data",
+              "desc": "HTTP/HTTPS, DNS, DHCP, SSH, FTP, SMTP, SNMP | WAF/NGFW"
+            },
+            {
+              "cmd": "L6 Presentation → Data",
+              "desc": "SSL/TLS, ASCII/UTF-8, JPEG/MPEG, GZIP | Encryption & Format"
+            },
+            {
+              "cmd": "L5 Session → Data",
+              "desc": "NetBIOS, RPC, SIP, PPTP | Dialog Control & Checkpoints"
+            },
+            {
+              "cmd": "L4 Transport → Segment / Datagram",
+              "desc": "TCP (Reliable) / UDP (Fast), Ports 0–65535 | Stateful FW"
+            },
+            {
+              "cmd": "L3 Network → Packet",
+              "desc": "IPv4/IPv6, ICMP (ping), OSPF/BGP | Routers & L3 Switches"
+            },
+            {
+              "cmd": "L2 Data Link → Frame (+ FCS)",
+              "desc": "Ethernet 802.3, MAC, ARP, VLAN 802.1Q, STP | Switches, NIC"
+            },
+            {
+              "cmd": "L1 Physical → Bits (1s & 0s)",
+              "desc": "Cat6, Fiber, RF, Voltage | Hubs, Repeaters, Cables"
+            }
+          ],
+          "mistakesToAvoid": [
+            "Calling Chrome/Outlook Layer 7 protocols instead of HTTP/SMTP.",
+            "Confusing Hub (Layer 1) with Switch (Layer 2) or Router (Layer 3).",
+            "Forgetting that Layer 2 is the ONLY layer adding both a Header AND a Trailer (FCS)."
+          ],
+          "nextSteps": [
+            "Practice inspecting real HTTP/TCP/IP/Ethernet headers in Wireshark."
+          ]
+        }
+      ]
+    }
+  ],
+  "cheatSheet": {
+    "summary": "Please Do Not Throw Sausage Pizza Away (L1→L7) | PDUs: Data (L7–5), Segment/Datagram (L4), Packet (L3), Frame (L2), Bits (L1).",
+    "items": [
+      {
+        "label": "L7 Application",
+        "value": "Data | HTTP, DNS, DHCP, SSH",
+        "note": "User network protocols"
+      },
+      {
+        "label": "L6 Presentation",
+        "value": "Data | TLS/SSL, UTF-8, GZIP",
+        "note": "Format, encrypt, compress"
+      },
+      {
+        "label": "L5 Session",
+        "value": "Data | NetBIOS, RPC, SIP",
+        "note": "Dialogs & checkpoints"
+      },
+      {
+        "label": "L4 Transport",
+        "value": "Segment/Datagram | TCP, UDP",
+        "note": "Ports 0–65535 & reliability"
+      },
+      {
+        "label": "L3 Network",
+        "value": "Packet | IP, ICMP, OSPF",
+        "note": "Routers & logical IP"
+      },
+      {
+        "label": "L2 Data Link",
+        "value": "Frame (+FCS) | MAC, ARP, STP",
+        "note": "Switches & NICs"
+      },
+      {
+        "label": "L1 Physical",
+        "value": "Bits | Cat6, Fiber, RF",
+        "note": "Hubs & repeaters"
+      }
+    ]
+  }
+}

@@ -1,16 +1,21 @@
-# Git ↔ GitHub Interactive Self-Learning Lab
+# Interactive Self-Learning Labs Platform (v2)
 
-مختبر تفاعلي عملي (Static Frontend 100%) مصمم للتعلّم الذاتي عبر الهاتف والكمبيوتر لإتقان مزامنة الملفات بين جهازك وموقع GitHub.
+منصة المختبرات التفاعلية الذاتية (100% Static Frontend جاهزة لـ GitHub Pages والهاتف والعمل أوفلاين بدون Backend)، مع تبديل الوضع **الأبيض / الأسود** و**المؤثرات الصوتية والحركية**.
 
 ## محتويات الحزمة
-- `index.html` — واجهة المختبر التفاعلي (تعمل مباشرة دون أي Backend أو سيرفر).
-- `data/git-github-sync-lab.json` — ملف الـ JSON القياسي (Schema v1.0) المتوافق مع GitHub Pages وAntigravity.
-- `data/lab-bundle.js` — نسخة مدمجة تتيح فتح `index.html` مباشرة من الهاتف أو الكمبيوتر بدون إنترنت أو أخطاء CORS.
-- `js/sound-fx.js` — محرك المؤثرات الصوتية والاهتزاز (Web Audio API بدون ملفات صوت خارجية).
-- `js/git-sim.js` — المحاكي الافتراضي الحي (كمبيوترك ↔ صندوق التجهيز ↔ المستودع المحلي ↔ GitHub السحابي).
-- `js/app.js` + `css/styles.css` — المحرك التفاعلي بوضعي الأبيض والأسود وتبديل اللغة (EN+AR / عربي / EN).
-- `assets/img/git-github-sync.webp` — صورة غلاف المختبر بصيغة `.webp`.
-
-## التشغيل الفوري
-1. **على جهازك أو هاتفك مباشرة:** فك الضغط وافتح `index.html` بالمتصفح.
-2. **على GitHub Pages:** ارفع محتويات المجلد إلى مستودعك وفعّل Pages من الإعدادات.
+1. **مختبر Git ↔ GitHub المطوّر (`git-github-lab.html`)**:
+   - مخطط تدفق حي من 4 محطات (`PC` ↔ `Staging` ↔ `Local Repo` ↔ `GitHub`) بحزم متحركة.
+   - دليل شرح جانبي تفاعلي (7 دروس ثنائية اللغة مع زر **طبّق الآن**).
+   - 8 مهام تطبيقية موجهة + وضع حر (Sandbox).
+   - محرر ملفات افتراضي (IDE) + طرفية Git حية برقائق لمس للهاتف + لوحة سحابة GitHub ومخطط Commits.
+   - تحدي تصنيف 16 أمراً على المناطق الأربع + 6 تذاكر تشخيص أعطال واقعية + مختبر `.gitignore` حي + مصفوفة مرجعية بصفحة واحدة.
+2. **ملفات JSON القياسية (`schemaVersion: 1.0`) جاهزة للدمج مع المنصة (`data/labs/`)**:
+   - `data/labs/git-github-sync-lab.json` (مختبر Git ↔ GitHub v2)
+   - `data/labs/nodejs-backend-lab.json` (تحويل كامل 100% لمختبر Node.js الخلفي)
+   - `data/labs/special-relativity-lab.json` (تحويل كامل 100% لمختبر النسبية الخاصة)
+   - `data/labs/osi-model-7-layer-lab.json` (تحويل كامل 100% لمختبر نموذج OSI ذي الطبقات السبع)
+   - `data/labs/lills-method-cubic-lab.json` (تحويل كامل 100% لمختبر طريقة ليل 1867)
+   - `data/labs-index.json` (فهرس المنصة الموحد) + `data/platform-bundle.js` (للعمل أوفلاين دون CORS).
+3. **بوابة المنصة والمشغّل الموحد**:
+   - `index.html`: واجهة المنصة الجامعة مع تصفية حسب القسم.
+   - `lab-viewer.html`: مشغّل عام يقرأ أي ملف JSON قياسي ويعرضه تفاعلياً مع قائمة التحقق من التغطية (`coverageChecklist`).

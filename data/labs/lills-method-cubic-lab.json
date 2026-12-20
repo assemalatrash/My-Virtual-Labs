@@ -1,0 +1,243 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "id": "lills-method-cubic-lab",
+    "sectionId": "mathematics",
+    "sectionTitle": "Mathematics",
+    "title": "Lill's Method (1867) — Interactive Cubic Equation Lab",
+    "subtitle": "مختبر طريقة ليل الهندسية (1867) لحل المعادلات التكعيبية بيانياً عبر مسار السلحفاة والأشعة المتعامدة x = −tan(θ)",
+    "mode": "SOURCE_STRICT",
+    "language": "bilingual",
+    "secondaryLanguage": "ar",
+    "estimatedMinutes": 25,
+    "tags": [
+      "math",
+      "cubic-equations",
+      "lills-method",
+      "geometry",
+      "horner",
+      "roots"
+    ],
+    "coverImage": "assets/img/lills-method-cubic-lab.webp"
+  },
+  "coverageChecklist": [
+    {
+      "sourceTopic": "Rule 1 (90° CCW Base Compass → ↑ ← ↓), Rule 2 (Positive With / Negative Opposite), Rule 3 (x = -tan(θ))",
+      "coveredInStep": "step-1"
+    },
+    {
+      "sourceTopic": "6-Step Guided Construction Walkthrough on Classic Cubic x³ - 6x² + 11x - 6 = 0",
+      "coveredInStep": "step-2"
+    },
+    {
+      "sourceTopic": "Exact Turtle Vertices P0..P4 & Orthogonal Ray Bounce Formulas Q0..Q3 (Horner Geometry)",
+      "coveredInStep": "step-3"
+    },
+    {
+      "sourceTopic": "All 5 Classic Learning Presets (Classic, Zero Constant, Repeated Root, Leading Coeff ≠ 1, Missing x²)",
+      "coveredInStep": "step-4"
+    },
+    {
+      "sourceTopic": "All 8 Challenge Mode Cubics & Real Roots Reference",
+      "coveredInStep": "step-5"
+    }
+  ],
+  "steps": [
+    {
+      "id": "step-1",
+      "title": "1. The Three Rules of Lill's Method (1867)",
+      "translation": "١. القواعد الثلاث لطريقة ليل الهندسية",
+      "objective": "Learn how any cubic a·x³ + b·x² + c·x + d = 0 converts into a 4-segment right-angle turtle path and bouncing light ray.",
+      "objectiveTranslation": "تعلّم كيف تتحول أي معادلة تكعيبية إلى مسار سلحفاة من 4 قطع وشعاع ينعكس بزاوية 90 درجة لإيجاد الجذور.",
+      "blocks": [
+        {
+          "type": "concept_card",
+          "title": "Turtle Compass, Sign Rule & Root Formula",
+          "translation": "بوصلة السلحفاة وقاعدة الإشارة ومعادلة الجذر",
+          "bodyHtml": "<p>Austrian engineer Eduard Lill (1867) discovered a pure geometric machine for finding real roots of polynomials:</p>",
+          "translationHtml": "<p>ابتكر المهندس النمساوي إدوارد ليل (1867) طريقة هندسية بحتة لإيجاد الجذور الحقيقية لكثيرات الحدود عبر 3 قواعد بسيطة:</p>",
+          "formulaHtml": "a · x³ + b · x² + c · x + d = 0   ⇒   x = −tan(θ)",
+          "keyPoints": [
+            "Rule 1 (90° CCW Turns): Base directions rotate counterclockwise for each coefficient: a → (Right), b ↑ (Up), c ← (Left), d ↓ (Down).",
+            "Rule 2 (Coefficient Sign): Positive walks WITH the base direction (emerald green); Negative walks OPPOSITE (warm orange); Zero skips length while still rotating the compass!",
+            "Rule 3 (Orthogonal Ray & Root): Launch a ray from START at angle θ, bouncing at strict 90° off each extended segment line. When it hits END, x = −tan(θ) is an exact real root!"
+          ]
+        },
+        {
+          "type": "interactive_svg",
+          "title": "Classic Example: x³ − 6·x² + 11·x − 6 = 0 (Tap Segments)",
+          "translation": "اضغط على أي قطعة أو على الشعاع لاستعراض خطوة البناء",
+          "svgHtml": "<svg viewBox=\"0 0 660 240\" class=\"arch-svg\" xmlns=\"http://www.w3.org/2000/svg\">\n  <g class=\"svg-zone\" data-hotspot=\"0\"><line x1=\"280\" y1=\"70\" x2=\"320\" y2=\"70\" stroke=\"#22C55E\" stroke-width=\"5\"/><text x=\"300\" y=\"55\" text-anchor=\"middle\" class=\"arrow-lbl\">a = +1 (→)</text></g>\n  <g class=\"svg-zone\" data-hotspot=\"1\"><line x1=\"320\" y1=\"70\" x2=\"320\" y2=\"200\" stroke=\"#F97316\" stroke-width=\"5\"/><text x=\"366\" y=\"138\" text-anchor=\"middle\" class=\"arrow-lbl\">b = -6 (↓ opp ↑)</text></g>\n  <g class=\"svg-zone\" data-hotspot=\"2\"><line x1=\"320\" y1=\"200\" x2=\"90\" y2=\"200\" stroke=\"#22C55E\" stroke-width=\"5\"/><text x=\"205\" y=\"222\" text-anchor=\"middle\" class=\"arrow-lbl\">c = +11 (←)</text></g>\n  <g class=\"svg-zone\" data-hotspot=\"3\"><line x1=\"90\" y1=\"200\" x2=\"90\" y2=\"70\" stroke=\"#F97316\" stroke-width=\"5\"/><text x=\"48\" y=\"138\" text-anchor=\"middle\" class=\"arrow-lbl\">d = -6 (↑ opp ↓)</text></g>\n  <g class=\"svg-zone\" data-hotspot=\"4\"><polyline points=\"280,70 320,110 230,200 90,70\" fill=\"none\" stroke=\"#FACC15\" stroke-width=\"3\" stroke-dasharray=\"6 4\"/><circle cx=\"280\" cy=\"70\" r=\"7\" fill=\"#38BDF8\"/><text x=\"242\" y=\"65\" class=\"arrow-lbl\">START</text><circle cx=\"90\" cy=\"70\" r=\"7\" fill=\"#F43F5E\"/><text x=\"90\" y=\"55\" text-anchor=\"middle\" class=\"arrow-lbl\">END</text><text x=\"495\" y=\"125\" text-anchor=\"middle\" class=\"zone-title\">θ = -45° ⇒ x = -tan(θ) = 1</text></g>\n</svg>",
+          "hotspots": [
+            {
+              "label": "Segment a = +1 (Right →)",
+              "detail": "Start at P0=(0,0). Base direction is Right (→). Since a=+1 > 0, walk 1 unit Right to P1=(1,0)."
+            },
+            {
+              "label": "Segment b = −6 (Opposite ↑ ⇒ Down ↓)",
+              "detail": "Turn 90° CCW to Up (↑). Since b=−6 < 0, walk 6 units OPPOSITE (Down) to P2=(1,−6)."
+            },
+            {
+              "label": "Segment c = +11 (Left ←)",
+              "detail": "Turn 90° CCW to Left (←). Since c=+11 > 0, walk 11 units Left to P3=(−10,−6)."
+            },
+            {
+              "label": "Segment d = −6 (Opposite ↓ ⇒ Up ↑)",
+              "detail": "Turn 90° CCW to Down (↓). Since d=−6 < 0, walk 6 units OPPOSITE (Up) to END P4=(−10,0)."
+            },
+            {
+              "label": "Golden Ray θ = −45° ⇒ Root x = 1",
+              "detail": "Shooting at θ = −45° bounces cleanly at 90° off x=1 and y=−6 and strikes END=(−10,0), proving x = −tan(−45°) = +1!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "title": "2. Step-by-Step Construction Walkthrough (6 Steps)",
+      "translation": "٢. جولة البناء التفصيلية (6 خطوات)",
+      "objective": "Follow the 6 tutorial stages from empty origin to hitting END with the golden ray.",
+      "objectiveTranslation": "تتبّع خطوات البناء الست من نقطة البداية حتى إصابة نقطة النهاية بالشعاع.",
+      "blocks": [
+        {
+          "type": "concept_card",
+          "title": "6 Guided Stages on x³ − 6·x² + 11·x − 6 = 0",
+          "translation": "الخطوات الست على المثال الكلاسيكي",
+          "bodyHtml": "<ol><li><strong>Stage 1:</strong> Anchor at START (0,0) and establish CCW compass (→ ↑ ← ↓).</li><li><strong>Stage 2:</strong> Walk <code>a = +1</code> Right (green).</li><li><strong>Stage 3:</strong> Base is Up, walk <code>b = −6</code> Down (orange).</li><li><strong>Stage 4:</strong> Base is Left, walk <code>c = +11</code> Left (green).</li><li><strong>Stage 5:</strong> Base is Down, walk <code>d = −6</code> Up (orange) to END.</li><li><strong>Stage 6:</strong> Aim ray at <code>θ = −45.0°</code> (<code>x = 1</code>), <code>θ = −63.4°</code> (<code>x = 2</code>), or <code>θ = −71.6°</code> (<code>x = 3</code>) — all 3 hit END!</li></ol>",
+          "translationHtml": "<p>تنتج المعادلة التكعيبية <code>x³ − 6·x² + 11·x − 6 = 0</code> ثلاثة جذور حقيقية هي <code>1, 2, 3</code> تقابل ثلاث زوايا إطلاق مختلفة تضرب جميعها النقطة <code>END</code> بدقة.</p>",
+          "keyPoints": [
+            "Zero residual P(x) = 0 corresponds geometrically to Q3 landing exactly on P4 (END)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "title": "3. Exact Coordinates & Horner's Method Proof",
+      "translation": "٣. الإحداثيات الدقيقة وإثبات الارتباط بطريقة هورنر",
+      "objective": "Verify mathematically why the orthogonal ray computes P(r) at the final bounce Q3.",
+      "objectiveTranslation": "فهم البرهان الرياضي لسبب حساب الشعاع لقيمة كثيرة الحدود P(x) عند الانعكاس الأخير.",
+      "blocks": [
+        {
+          "type": "concept_card",
+          "title": "Turtle Vertices & Ray Bounce Coordinates",
+          "translation": "إحداثيات رؤوس السلحفاة ونقاط انعكاس الشعاع",
+          "bodyHtml": "<p>With <code>r = −tan(θ)</code>, each right triangle along the bouncing ray multiplies the previous leg by <code>r</code> and adds the next coefficient — which is literally <strong>Horner's nested evaluation</strong> <code>((a · r + b) · r + c) · r + d</code>!</p>",
+          "translationHtml": "<p>بوضع <code>r = −tan(θ)</code> فإن كل مثلث قائم في مسار الشعاع يضرب الضلع السابق في <code>r</code> ويجمع المعامل التالي، وهو تمثيل هندسي مطابق تماماً لطريقة هورنر!</p>",
+          "formulaHtml": "P0=(0,0), P1=(a,0), P2=(a,b), P3=(a−c,b), P4=(a−c, b−d)  |  Q3_y − P4_y = a·r³ + b·r² + c·r + d = P(r)",
+          "keyPoints": [
+            "Q0 = (0, 0)",
+            "Q1 = (a, −a · r) on extended line x = a",
+            "Q2 = (a + b · r + a · r², b) on extended line y = b",
+            "Q3 = (a − c, b + c · r + b · r² + a · r³) on extended line x = a − c",
+            "Distance from Q3 to END P4 = (a−c, b−d) equals |P(r)| — zero iff r is an exact root!"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "title": "4. Five Classic Learning Presets (Special Cases)",
+      "translation": "٤. الحالات الخاصة الخمس في المختبر",
+      "objective": "Explore zero constants, repeated triple roots, non-monic cubics, and missing x² terms.",
+      "objectiveTranslation": "فحص الحالات الخاصة: الحد الثابت الصفري، الجذر المكرر، المعامل الرئيسي ≠ 1، وغياب حد x².",
+      "blocks": [
+        {
+          "type": "concept_card",
+          "title": "All 5 Special Cubic Presets",
+          "translation": "النماذج التعليمية الخمسة",
+          "bodyHtml": "<p>Testing edge cases reveals the full geometric elegance of Lill's Method:</p>",
+          "translationHtml": "<p>تجربة الحالات الخاصة تكشف كيف تتعامل الطريقة مع المعاملات الصفرية والجذور المكررة:</p>",
+          "keyPoints": [
+            "1. Classic Example: x³ − 6·x² + 11·x − 6 = 0 → Roots: 1, 2, 3 (default θ = −45°).",
+            "2. Zero Constant: x³ − 6·x² + 5·x = 0 (d=0) → END sits on P3, so horizontal ray θ = 0° gives root x = 0 alongside 1 and 5.",
+            "3. Repeated Root: x³ − 6·x² + 12·x − 8 = 0 = (x − 2)³ → Only 1 real triple root x = 2 at θ = −63.4°.",
+            "4. Leading Coeff ≠ 1: 2·x³ − 12·x² + 22·x − 12 = 0 → Scales the entire polygon by factor 2, keeping identical angles & roots 1, 2, 3!",
+            "5. Missing x² Term: x³ − 7·x + 6 = 0 (b=0) → Segment b has zero length, yet compass still rotates 90° CCW! Roots: −3 (θ=+71.6°), 1, 2."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "title": "5. Challenge Mode Cubics & Reference Cheat Sheet",
+      "translation": "٥. تحديات المعادلات التكعيبية الثمانية والبطاقة المرجعية",
+      "objective": "Review the 8 challenge cubics and memorize the root-angle relationship.",
+      "objectiveTranslation": "استعراض تحديات المعادلات التكعيبية الثمانية وتثبيت العلاقة بين الزاوية والجذر.",
+      "blocks": [
+        {
+          "type": "cheat_sheet",
+          "title": "Lill's Method 8 Challenge Cubics & Rules",
+          "translation": "تحديات طريقة ليل الثمانية",
+          "commands": [
+            {
+              "cmd": "#1: x³ − 3·x² + 2·x = 0",
+              "desc": "Real Roots: 0, 1, 2"
+            },
+            {
+              "cmd": "#2: x³ − 6·x² + 11·x − 6 = 0",
+              "desc": "Real Roots: 1, 2, 3"
+            },
+            {
+              "cmd": "#3: x³ − 4·x = 0",
+              "desc": "Real Roots: −2, 0, 2"
+            },
+            {
+              "cmd": "#4: x³ − 2·x² − 5·x + 6 = 0",
+              "desc": "Real Roots: −2, 1, 3"
+            },
+            {
+              "cmd": "#5: x³ + 2·x² − 5·x − 6 = 0",
+              "desc": "Real Roots: −3, −1, 2"
+            },
+            {
+              "cmd": "#6: x³ − 4·x² + 5·x − 2 = 0",
+              "desc": "Real Roots: 1 (double), 2"
+            },
+            {
+              "cmd": "#7: 2·x³ − 6·x² + 4·x = 0",
+              "desc": "Real Roots: 0, 1, 2"
+            },
+            {
+              "cmd": "#8: x³ − x² − 4·x + 4 = 0",
+              "desc": "Real Roots: −2, 1, 2"
+            }
+          ],
+          "mistakesToAvoid": [
+            "Forgetting to rotate the compass 90° CCW even when a coefficient is 0 (missing term).",
+            "Forgetting the minus sign in x = −tan(θ): negative angles (downward) give POSITIVE roots!"
+          ],
+          "nextSteps": [
+            "Verify Beloch's Origami Fold connection: folding paper to align START and END solves any cubic via Lill's Method!"
+          ]
+        }
+      ]
+    }
+  ],
+  "cheatSheet": {
+    "summary": "Lill's Method turns a·x³ + b·x² + c·x + d = 0 into a 90° CCW turtle walk (→ ↑ ← ↓); bouncing rays hitting END give real roots x = −tan(θ).",
+    "items": [
+      {
+        "label": "Rule 1 (Compass)",
+        "value": "→ ↑ ← ↓ (90° CCW)",
+        "note": "Rotate every term even if coeff = 0"
+      },
+      {
+        "label": "Rule 2 (Sign)",
+        "value": "+ With | − Opposite",
+        "note": "Green = positive, Orange = negative"
+      },
+      {
+        "label": "Rule 3 (Root)",
+        "value": "x = −tan(θ)",
+        "note": "Downward θ < 0 ⇒ positive root x > 0"
+      },
+      {
+        "label": "Residual Distance",
+        "value": "Q3_y − P4_y = P(x)",
+        "note": "Zero residual = exact hit on END"
+      }
+    ]
+  }
+}

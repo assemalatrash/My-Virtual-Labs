@@ -3,68 +3,138 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Git ↔ GitHub Sync Interactive Lab</title>
-  <link rel="stylesheet" href="css/styles.css" />
+  <title>Interactive Self-Learning Labs Platform</title>
+  <link rel="stylesheet" href="css/platform.css" />
 </head>
 <body>
   <canvas id="fx-canvas"></canvas>
 
   <header class="top-bar">
-    <div class="top-row">
-      <div class="brand">
+    <div class="top-inner">
+      <a href="index.html" class="brand">
         <span class="brand-dot"></span>
-        <span>Git ↔ GitHub Lab</span>
-      </div>
+        <span>Self-Learning Labs Hub</span>
+      </a>
       <div class="controls">
-        <button id="btn-lang" class="ctrl-btn" title="Toggle Language">EN+AR</button>
-        <button id="btn-theme" class="ctrl-btn" title="White / Black Mode">☀️ <span>Light</span></button>
-        <button id="btn-sound" class="ctrl-btn" title="Sound FX">🔊</button>
+        <a href="git-github-lab.html" class="ctrl-btn primary">🚀 Git Pro Workbench</a>
+        <button id="btn-lang" class="ctrl-btn">EN+AR</button>
+        <button id="btn-theme" class="ctrl-btn">☀️ Light</button>
+        <button id="btn-sound" class="ctrl-btn">🔊</button>
       </div>
-    </div>
-
-    <div class="prog-wrap">
-      <div class="prog-track"><div id="prog-fill" class="prog-fill"></div></div>
-      <div class="prog-meta">
-        <span id="prog-label">Step 1/7</span>
-        <span>Mobile Interactive Lab</span>
-      </div>
-    </div>
-
-    <div id="pipeline-strip" class="pipeline-strip" dir="ltr">
-      <div class="pipe-node" data-zone="0"><span>💻</span><span>PC Files</span></div>
-      <div class="pipe-node" data-zone="1"><span>📦</span><span>Staging</span></div>
-      <div class="pipe-node" data-zone="2"><span>🗂️</span><span>Local Repo</span></div>
-      <div class="pipe-node" data-zone="3"><span>☁️</span><span>GitHub</span></div>
     </div>
   </header>
 
-  <main id="step-container" class="main-wrap"></main>
+  <main class="container">
+    <section class="portal-hero anim-in">
+      <div class="card-badge">⚡ STATIC GITHUB PAGES PLATFORM • SCHEMA v1.0 JSON ENGINE</div>
+      <h1 dir="ltr">Interactive Self-Learning Labs Platform</h1>
+      <p dir="rtl">منصة المختبرات التفاعلية الذاتية (بدون Backend): تضم مختبر Git ↔ GitHub المطوّر ببيئة IDE كاملة، إضافة إلى ملفات JSON القياسية لمختبرات Node.js والنسبية الخاصة ونموذج OSI وطريقة ليل — مع تبديل الأبيض/الأسود والمؤثرات الصوتية والحركية.</p>
+    </section>
 
-  <nav class="bottom-nav">
-    <div class="bottom-inner">
-      <button id="nav-prev" class="nav-btn">← Prev</button>
-      <button id="nav-steps" class="nav-btn">☰ Steps</button>
-      <button id="nav-sim" class="nav-btn">🚀 Sim</button>
-      <button id="nav-next" class="nav-btn primary">Next ➔</button>
-    </div>
-  </nav>
-
-  <div id="steps-drawer" class="drawer">
-    <div class="drawer-sheet">
-      <div class="drawer-head">
-        <strong>🗺️ Lab Roadmap / خريطة المختبر</strong>
-        <button id="drawer-close" class="ctrl-btn">✕</button>
-      </div>
-      <div id="drawer-list" class="drawer-list"></div>
-    </div>
-  </div>
+    <div id="section-filters" class="pill-row"></div>
+    <div id="labs-grid" class="labs-grid"></div>
+  </main>
 
   <div id="toast" class="toast"></div>
 
-  <!-- Zero-server offline fallback + live JSON fetch on GitHub Pages -->
-  <script src="data/lab-bundle.js"></script>
+  <script src="data/platform-bundle.js"></script>
   <script src="js/sound-fx.js"></script>
-  <script src="js/git-sim.js"></script>
-  <script src="js/app.js"></script>
+  <script>
+    (() => {
+      let theme = localStorage.getItem('platform_theme') || 'dark';
+      let lang = localStorage.getItem('platform_lang') || 'bilingual';
+      let activeSection = 'all';
+      let indexData = null;
+
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('platform_theme', theme);
+        document.getElementById('btn-theme').textContent = theme === 'dark' ? '☀️ White' : '🌙 Black';
+      }
+      function applyLang() {
+        document.documentElement.setAttribute('data-lang', lang);
+        localStorage.setItem('platform_lang', lang);
+        document.getElementById('btn-lang').textContent = { bilingual: 'EN+AR', ar: 'عربي', en: 'EN' }[lang];
+      }
+      function updateSound() {
+        document.getElementById('btn-sound').textContent = SoundFX.isEnabled() ? '🔊' : '🔇';
+      }
+
+      function renderFilters() {
+        const sections = ['all', ...new Set(indexData.labs.map(l => l.sectionId))];
+        const labels = {
+          all: '✨ All Labs',
+          'git-github': '🌿 Git & GitHub',
+          'web-dev': '⚡ Web Dev',
+          physics: '⚛️ Physics',
+          cybersecurity: '🛡️ Networking',
+          mathematics: '📐 Mathematics'
+        };
+        const row = document.getElementById('section-filters');
+        row.innerHTML = sections.map(s => `
+          <button class="filter-pill ${s === activeSection ? 'active' : ''}" data-sec="${s}">${labels[s] || s}</button>
+        `).join('');
+        row.querySelectorAll('.filter-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeSection = btn.dataset.sec;
+            SoundFX.chip();
+            renderFilters();
+            renderGrid();
+          });
+        });
+      }
+
+      function renderGrid() {
+        const grid = document.getElementById('labs-grid');
+        const list = activeSection === 'all' ? indexData.labs : indexData.labs.filter(l => l.sectionId === activeSection);
+        grid.innerHTML = list.map(lab => `
+          <article class="lab-card anim-in">
+            <img src="${lab.coverImage}" alt="${lab.title}" />
+            <div class="lab-card-body">
+              <div class="lab-meta-row">
+                <span>${lab.sectionTitle}</span>
+                <span>⏱️ ${lab.estimatedMinutes} min • ${lab.stepsCount} steps</span>
+              </div>
+              <h3 dir="ltr">${lab.title}</h3>
+              <p dir="rtl">${lab.subtitle}</p>
+              <div class="lab-card-actions">
+                ${lab.dedicatedWorkbenchUrl ? `<a href="${lab.dedicatedWorkbenchUrl}" class="btn-launch" onclick="SoundFX.push()">🚀 Pro Workbench</a>` : ''}
+                <a href="lab-viewer.html?lab=${encodeURIComponent(lab.id)}" class="btn-launch ${lab.dedicatedWorkbenchUrl ? 'alt' : ''}" onclick="SoundFX.click()">📘 Open JSON Lab</a>
+                <a href="${lab.jsonPath}" target="_blank" class="btn-launch alt" onclick="SoundFX.chip()">{ } JSON</a>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      async function init() {
+        applyTheme(); applyLang(); updateSound();
+        try {
+          const r = await fetch('data/labs-index.json');
+          if (r.ok) indexData = await r.json();
+        } catch (_) {}
+        if (!indexData && window.__PLATFORM_BUNDLE__) indexData = window.__PLATFORM_BUNDLE__.index;
+
+        document.getElementById('btn-theme').addEventListener('click', () => {
+          theme = theme === 'dark' ? 'light' : 'dark';
+          applyTheme(); SoundFX.toggle(theme === 'light');
+          showPlatformToast(theme === 'dark' ? '🌙 Black Mode' : '☀️ White Mode');
+        });
+        document.getElementById('btn-lang').addEventListener('click', () => {
+          const order = ['bilingual', 'ar', 'en'];
+          lang = order[(order.indexOf(lang) + 1) % order.length];
+          applyLang(); SoundFX.toggle(true);
+        });
+        document.getElementById('btn-sound').addEventListener('click', () => {
+          SoundFX.setEnabled(!SoundFX.isEnabled());
+          updateSound();
+        });
+
+        renderFilters();
+        renderGrid();
+      }
+      document.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
 </body>
 </html>

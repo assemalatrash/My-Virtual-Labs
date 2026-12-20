@@ -1,0 +1,437 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "id": "nodejs-backend-lab",
+    "sectionId": "web-dev",
+    "sectionTitle": "Web Dev & Backend",
+    "title": "Interactive Node.js Backend Lab (Express • EJS • MongoDB • Postman)",
+    "subtitle": "مختبر محاكاة Node.js التفاعلي الشامل: Express وEJS وMongoDB Atlas وعمليات CRUD والنشر عبر Render",
+    "mode": "SOURCE_STRICT",
+    "language": "bilingual",
+    "secondaryLanguage": "ar",
+    "estimatedMinutes": 45,
+    "tags": [
+      "nodejs",
+      "express",
+      "ejs",
+      "mongodb",
+      "mongoose",
+      "postman",
+      "crud",
+      "render"
+    ],
+    "coverImage": "assets/img/nodejs-backend-lab.webp"
+  },
+  "coverageChecklist": [
+    {
+      "sourceTopic": "Lesson 1: 3-Tier Web Architecture & What is Node.js (node -v)",
+      "coveredInStep": "step-1"
+    },
+    {
+      "sourceTopic": "Lesson 2: Project Setup, npm init, package.json, Express app.listen(3000) & Nodemon",
+      "coveredInStep": "step-2"
+    },
+    {
+      "sourceTopic": "Lesson 3: Routes, Endpoints (Host+Port+Path), HTTP Methods (GET/POST/PUT/DELETE/PATCH) & Postman",
+      "coveredInStep": "step-3"
+    },
+    {
+      "sourceTopic": "Lesson 4: Passing Data — Path Params (req.params), Query Params (req.query), Body JSON (req.body) & express.json()",
+      "coveredInStep": "step-4"
+    },
+    {
+      "sourceTopic": "Lesson 5: Server-Side Rendering with EJS (views/numbers.ejs, res.render, <%= %> vs <% %>)",
+      "coveredInStep": "step-5"
+    },
+    {
+      "sourceTopic": "Lesson 6: MongoDB Atlas, Collections/Documents, Mongoose ODM (Schema, Model, models/Article.js) & MVC",
+      "coveredInStep": "step-6"
+    },
+    {
+      "sourceTopic": "Lesson 7: Full CRUD Endpoints (/articles POST/GET/GET:id/DELETE:id, /showArticles EJS) & async/await + try/catch",
+      "coveredInStep": "step-7"
+    },
+    {
+      "sourceTopic": "Lesson 8: Backend Deployment via GitHub (.gitignore node_modules/) & Render Web Service",
+      "coveredInStep": "step-8"
+    }
+  ],
+  "steps": [
+    {
+      "id": "step-1",
+      "title": "1. How Websites Work & What is Node.js?",
+      "translation": "١. كيف تعمل المواقع وما هي Node.js؟",
+      "objective": "Understand the 3-tier Client ↔ Node.js Server ↔ MongoDB architecture and verify Node.js runtime.",
+      "objectiveTranslation": "فهم الطبقات الثلاث لتطبيقات الويب الحديثة ودور بيئة Node.js في تشغيل JavaScript على السيرفر.",
+      "blocks": [
+        {
+          "type": "concept_card",
+          "title": "The 3-Tier Architecture: Client, Node.js Server, Database",
+          "translation": "المعمارية ثلاثية الطبقات لتطبيقات الويب",
+          "bodyHtml": "<p>Every modern web application consists of 3 main tiers communicating over HTTP: <strong>Client (Frontend/Postman)</strong> sends HTTP requests, <strong>Server (Node.js + Express)</strong> executes JavaScript outside the browser to process logic and APIs, and <strong>Database (MongoDB)</strong> persists documents like articles and users permanently.</p>",
+          "translationHtml": "<p>أي تطبيق ويب حديث يتكون من 3 طبقات رئيسية: <strong>العميل (Client)</strong> يرسل طلباً (Request) وينتظر الرد، <strong>السيرفر (Node.js)</strong> يشغّل JavaScript خارج المتصفح لمعالجة المنطق والطلبات، و<strong>قاعدة البيانات (MongoDB)</strong> تحفظ البيانات بشكل دائم مثل المقالات والمستخدمين.</p>",
+          "keyPoints": [
+            "Client: Browser, mobile app, or Postman — sends HTTP Requests & renders Responses.",
+            "Node.js Backend: JavaScript runtime on the server (check version with node -v).",
+            "MongoDB Atlas: NoSQL cloud database storing test.articles documents."
+          ]
+        },
+        {
+          "type": "interactive_svg",
+          "title": "3-Tier Architecture Interactive Map",
+          "translation": "مخطط الطبقات الثلاث التفاعلي",
+          "svgHtml": "<svg viewBox=\"0 0 680 170\" class=\"arch-svg\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs><marker id=\"n-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"currentColor\"/></marker></defs>\n  <g class=\"svg-zone\" data-hotspot=\"0\"><rect x=\"20\" y=\"30\" width=\"175\" height=\"105\" rx=\"14\" class=\"zone-box\"/><text x=\"107\" y=\"68\" text-anchor=\"middle\" class=\"zone-icon\">🌐</text><text x=\"107\" y=\"96\" text-anchor=\"middle\" class=\"zone-title\">Client</text><text x=\"107\" y=\"116\" text-anchor=\"middle\" class=\"zone-sub\">Browser / Postman</text></g>\n  <g class=\"svg-zone\" data-hotspot=\"1\"><rect x=\"252\" y=\"30\" width=\"175\" height=\"105\" rx=\"14\" class=\"zone-box\"/><text x=\"340\" y=\"68\" text-anchor=\"middle\" class=\"zone-icon\">⚡</text><text x=\"340\" y=\"96\" text-anchor=\"middle\" class=\"zone-title\">Node.js + Express</text><text x=\"340\" y=\"116\" text-anchor=\"middle\" class=\"zone-sub\">localhost:3000 + EJS</text></g>\n  <g class=\"svg-zone\" data-hotspot=\"2\"><rect x=\"485\" y=\"30\" width=\"175\" height=\"105\" rx=\"14\" class=\"zone-box\"/><text x=\"572\" y=\"68\" text-anchor=\"middle\" class=\"zone-icon\">🍃</text><text x=\"572\" y=\"96\" text-anchor=\"middle\" class=\"zone-title\">MongoDB Atlas</text><text x=\"572\" y=\"116\" text-anchor=\"middle\" class=\"zone-sub\">test.articles (Mongoose)</text></g>\n  <line x1=\"196\" y1=\"70\" x2=\"248\" y2=\"70\" class=\"flow-arrow\" marker-end=\"url(#n-arr)\"/><text x=\"222\" y=\"60\" text-anchor=\"middle\" class=\"arrow-lbl\">HTTP Req</text>\n  <line x1=\"248\" y1=\"98\" x2=\"196\" y2=\"98\" class=\"flow-arrow\" marker-end=\"url(#n-arr)\"/><text x=\"222\" y=\"116\" text-anchor=\"middle\" class=\"arrow-lbl\">JSON/HTML</text>\n  <line x1=\"428\" y1=\"70\" x2=\"480\" y2=\"70\" class=\"flow-arrow\" marker-end=\"url(#n-arr)\"/><text x=\"454\" y=\"60\" text-anchor=\"middle\" class=\"arrow-lbl\">Mongoose</text>\n  <line x1=\"480\" y1=\"98\" x2=\"428\" y2=\"98\" class=\"flow-arrow\" marker-end=\"url(#n-arr)\"/><text x=\"454\" y=\"116\" text-anchor=\"middle\" class=\"arrow-lbl\">Documents</text>\n</svg>",
+          "hotspots": [
+            {
+              "label": "🌐 Client (Browser / Postman)",
+              "detail": "Sends HTTP Requests (GET, POST, PUT, DELETE, PATCH) and receives JSON or rendered HTML."
+            },
+            {
+              "label": "⚡ Node.js + Express (:3000)",
+              "detail": "Processes routes, parses JSON via express.json(), renders EJS templates, and queries MongoDB via Mongoose."
+            },
+            {
+              "label": "🍃 MongoDB Atlas (test.articles)",
+              "detail": "Cloud NoSQL database storing Article documents with auto-generated ObjectId (_id), title, body, and numberOfLikes."
+            }
+          ]
+        },
+        {
+          "type": "guided_terminal",
+          "title": "Check Installed Node.js Version",
+          "translation": "التحقق من وجود وإصدار Node.js في جهازك",
+          "task": "Run the command to check the installed Node.js version.",
+          "taskTranslation": "نفّذ أمر التحقق من إصدار Node.js.",
+          "expectedCommand": "node -v",
+          "acceptedAliases": [
+            "node --version"
+          ],
+          "chips": [
+            "node",
+            "-v"
+          ],
+          "simEffect": "status",
+          "simulatedOutput": "v20.11.0",
+          "explanation": "Confirms Node.js v20.11.0 runtime is installed and ready on your workstation."
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "title": "2. Project Setup, Express & Nodemon",
+      "translation": "٢. تهيئة المشروع وExpress وNodemon",
+      "objective": "Initialize package.json, install express/ejs/mongoose, and start the auto-reloading server on port 3000.",
+      "objectiveTranslation": "إنشاء package.json وتثبيت المكتبات وتشغيل السيرفر عبر nodemon مع إعادة التشغيل التلقائي.",
+      "blocks": [
+        {
+          "type": "concept_card",
+          "title": "npm init, Express Server & Nodemon Auto-Restart",
+          "translation": "إدارة المكتبات بـ npm وتشغيل Express بـ Nodemon",
+          "bodyHtml": "<p><code>npm init</code> creates <code>package.json</code> tracking metadata and <code>dependencies</code> (<code>express ^4.18.2</code>, <code>ejs ^3.1.9</code>, <code>mongoose ^7.5.0</code>). Express builds an HTTP server in a few lines using <code>app.listen(3000)</code>. Running <code>npx nodemon index.js</code> automatically restarts the server whenever files are saved, unlike plain <code>node index.js</code>.</p>",
+          "translationHtml": "<p>أمر <code>npm init</code> ينشئ ملف <code>package.json</code> لتسجيل المكتبات المثبتة. مكتبة Express تتيح إنشاء سيرفر يستمع على المنفذ <code>localhost:3000</code> في أسطر قليلة. ونستخدم <code>npx nodemon index.js</code> أثناء التطوير لإعادة تشغيل السيرفر تلقائياً فور حفظ أي تعديل في الكود.</p>",
+          "keyPoints": [
+            "package.json: Records project name, main entry (index.js), and dependencies (ejs, express, mongoose).",
+            "app.listen(3000, cb): Starts listening for incoming HTTP requests on port 3000.",
+            "Ctrl+C (stop): Stops the running Node/Nodemon server process."
+          ]
+        },
+        {
+          "type": "guided_terminal",
+          "title": "Install Backend Dependencies",
+          "translation": "تثبيت مكتبات Express وEJS وMongoose",
+          "task": "Install express, ejs, and mongoose via npm.",
+          "taskTranslation": "ثبّت الحزم الثلاث دفعة واحدة عبر npm.",
+          "expectedCommand": "npm install express ejs mongoose",
+          "acceptedAliases": [
+            "npm i express ejs mongoose"
+          ],
+          "chips": [
+            "npm",
+            "install",
+            "express",
+            "ejs",
+            "mongoose"
+          ],
+          "simEffect": "stage",
+          "simulatedOutput": "added packages (express ejs mongoose) in 0.8s — ready!",
+          "explanation": "Adds express, ejs, and mongoose to package.json dependencies and node_modules/."
+        },
+        {
+          "type": "guided_terminal",
+          "title": "Mission 1 — Start Server with Nodemon",
+          "translation": "المهمة ١ — تشغيل السيرفر عبر Nodemon",
+          "task": "Start index.js with nodemon so code saves auto-restart the server.",
+          "taskTranslation": "شغّل السيرفر باستخدام npx nodemon index.js.",
+          "expectedCommand": "npx nodemon index.js",
+          "acceptedAliases": [
+            "nodemon index.js",
+            "node index.js"
+          ],
+          "chips": [
+            "npx",
+            "nodemon",
+            "index.js"
+          ],
+          "simEffect": "push",
+          "simulatedOutput": "[nodemon] 3.0.1\n[nodemon] watching path(s): *.*\n[nodemon] starting `node index.js`\nI am listening in port 3000\nConnected successfully to MongoDB",
+          "explanation": "Your Express server is now live at http://localhost:3000 and watches for file edits!"
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "title": "3. Routes, HTTP Methods & Postman",
+      "translation": "٣. المسارات وأنواع الطلبات وPostman",
+      "objective": "Understand Endpoint anatomy (Host + Port + Path), HTTP verbs (GET/POST/PUT/DELETE/PATCH), and why Postman is essential.",
+      "objectiveTranslation": "إتقان أركان نقطة الاتصال (Endpoint) وأنواع طلبات HTTP ولماذا نحتاج Postman لاختبارها.",
+      "blocks": [
+        {
+          "type": "concept_card",
+          "title": "Endpoint Pillars & HTTP Verbs",
+          "translation": "أركان المسارات وأنواع الطلبات",
+          "bodyHtml": "<p>An endpoint like <code>http://localhost:3000/hello</code> combines Host (<code>localhost</code>), Port (<code>3000</code>), and Path (<code>/hello</code>). HTTP methods express intent: <strong>GET</strong> (Read), <strong>POST</strong> (Create), <strong>PUT/PATCH</strong> (Update), <strong>DELETE</strong> (Remove). Because a browser address bar only sends <code>GET</code> requests, developers use <strong>Postman</strong> to send <code>POST</code>, <code>PUT</code>, <code>DELETE</code>, and JSON request bodies.</p>",
+          "translationHtml": "<p>كل نقطة اتصال مثل <code>http://localhost:3000/hello</code> تتكون من المضيف والمنفذ والمسار. شريط عنوان المتصفح يرسل طلبات <code>GET</code> فقط، لذلك نستخدم <strong>Postman</strong> لاختبار <code>POST</code> و<code>PUT</code> و<code>DELETE</code> وإرسال بيانات JSON.</p>",
+          "keyPoints": [
+            "GET / → 'Welcome to Node.js + Express Backend Lab!'",
+            "GET /hello → 'hello' (Mission 2).",
+            "HTTP 404 Not Found: Returned when no route matches the Method + Path (e.g., Cannot GET /unknown)."
+          ]
+        },
+        {
+          "type": "code_sandbox",
+          "title": "Basic Express GET Route (index.js)",
+          "translation": "كود إنشاء أول مسارات GET في Express",
+          "language": "js",
+          "starterCode": "const express = require(\"express\");\nconst app = express();\n\napp.get(\"/hello\", (req, res) => {\n  res.send(\"hello\");\n});\n\napp.listen(3000, () => {\n  console.log(\"I am listening in port 3000\");\n});",
+          "experimentPrompt": "لاحظ كيف يستقبل المسار الكائنين req (الطلب) وres (الرد) ويرسل نصاً عبر res.send().",
+          "solutionCode": "app.get(\"/hello\", (req, res) => {\n  res.send(\"hello\");\n});",
+          "livePreview": false
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "title": "4. Passing Data: Path, Query & Body JSON Params",
+      "translation": "٤. تمرير البيانات عبر Parameters وJSON",
+      "objective": "Extract Path Params (req.params), Query Params (req.query), and JSON Body Params (req.body) using app.use(express.json()).",
+      "objectiveTranslation": "استقبال البيانات بالطرق الثلاث (Path وQuery وBody) مع تفعيل وسيط express.json().",
+      "blocks": [
+        {
+          "type": "concept_card",
+          "title": "Three Ways Clients Send Data on req",
+          "translation": "طرق تمرير البيانات الثلاث داخل كائن req",
+          "bodyHtml": "<ul><li><strong>Path Params (<code>req.params</code>)</strong>: Embedded in URL path — e.g. <code>GET /findSummation/:number1/:number2</code> (<code>/findSummation/50/70</code> → <code>The total is: 120</code>, Mission 3).</li><li><strong>Query Params (<code>req.query</code>)</strong>: After <code>?</code> in URL — e.g. <code>/sayHello?age=30</code> → <code>req.query.age === '30'</code>.</li><li><strong>Body Params (<code>req.body</code>)</strong>: JSON payload like <code>{\"name\": \"Yarob\"}</code> (Mission 4). <strong>CRITICAL:</strong> You MUST add <code>app.use(express.json())</code> at the top of <code>index.js</code> or <code>req.body</code> will be <code>undefined</code>!</li></ul>",
+          "translationHtml": "<p>يرسل العميل البيانات بـ 3 طرق: <strong>Path Params</strong> داخل المسار عبر <code>req.params</code>، و<strong>Query Params</strong> بعد علامة <code>?</code> عبر <code>req.query</code>، و<strong>Body JSON</strong> عبر <code>req.body</code>. تذكّر دائماً إضافة <code>app.use(express.json())</code> وإلا سيصبح <code>req.body</code> غير معرّف (<code>undefined</code>)!</p>",
+          "keyPoints": [
+            "GET /findSummation/:number1/:number2 → Converts strings with Number(num1) + Number(num2).",
+            "GET & POST /sayHello?age=30 + JSON Body {\"name\": \"Yarob\"} → responds via res.json({ name, age, language }).",
+            "app.use(express.json()) is mandatory middleware for parsing JSON request bodies."
+          ]
+        },
+        {
+          "type": "scenario_walkthrough",
+          "title": "Troubleshooting: Why is req.body Undefined?",
+          "translation": "تشخيص خطأ شائع: لماذا يظهر req.body كـ undefined؟",
+          "problem": "You sent a valid JSON body {\"name\": \"Ahmed\"} in Postman to /sayHello, but Express returns undefined for req.body.name.",
+          "problemTranslation": "أرسلت JSON صحيحاً من Postman إلى /sayHello لكن السيرفر قرأ req.body كـ undefined.",
+          "diagnosisSteps": [
+            "Check if the Postman request Body tab contains valid JSON syntax (double quotes around keys/strings).",
+            "Inspect the top of index.js before your routes for the JSON parsing middleware.",
+            "Uncomment or add: app.use(express.json()); and save (nodemon restarts automatically)."
+          ],
+          "bestDecision": "Add app.use(express.json()); before route definitions",
+          "why": "Express does not parse raw HTTP JSON bodies by default unless express.json() middleware is registered."
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "title": "5. Dynamic Server-Side HTML with EJS",
+      "translation": "٥. صفحات HTML الديناميكية باستخدام EJS",
+      "objective": "Render dynamic HTML templates from views/ using res.render() and distinguish <%= %> from <% %>.",
+      "objectiveTranslation": "بناء صفحات HTML ديناميكية على السيرفر في مجلد views/ باستخدام res.render() ووسوم EJS.",
+      "blocks": [
+        {
+          "type": "concept_card",
+          "title": "views/ Folder, res.render() & EJS Tag Syntax",
+          "translation": "مجلد views/ والفرق بين وسوم <%= %> و <% %>",
+          "bodyHtml": "<p><strong>EJS (Embedded JavaScript)</strong> enables Server-Side Rendering (SSR). Store <code>.ejs</code> templates inside <code>views/</code> (such as <code>views/numbers.ejs</code> and <code>views/articles.ejs</code>) and pass variables via <code>res.render(\"numbers.ejs\", { name: \"Yarob\", numbers })</code> (Mission 5). The server evaluates all EJS tags and sends <strong>pure HTML</strong> to the browser.</p>",
+          "translationHtml": "<p>يحوّل السيرفر قوالب <code>.ejs</code> الموجودة داخل مجلد <code>views/</code> إلى كود HTML صافي تماماً قبل إرسالها للمتصفح عبر <code>res.render()</code>.</p>",
+          "keyPoints": [
+            "<%= expr %> : Outputs/prints a variable value into the HTML (e.g., <h1>Hello <%= name %></h1>).",
+            "<% code %> : Executes JavaScript control flow like if (name == \"Yarob\") or for (let article of allArticles).",
+            "GET /numbers builds string 0 - 1 - ... - 20 - and renders views/numbers.ejs."
+          ]
+        },
+        {
+          "type": "code_sandbox",
+          "title": "views/numbers.ejs Template",
+          "translation": "قالب views/numbers.ejs الفعلي من المختبر",
+          "language": "html",
+          "starterCode": "<h1>Hello <%= name %></h1>\n<div><%= numbers %></div>\n<% if (name == \"Yarob\") { %>\n  <div>Welcome Instructor Yarob!</div>\n<% } %>",
+          "experimentPrompt": "لاحظ الفرق بين <%= name %> (طباعة) و <% if (...) { %> (منطق برمجي لا يظهر في HTML الناتج).",
+          "solutionCode": "<h1>Hello <%= name %></h1>\n<div><%= numbers %></div>\n<% if (name == \"Yarob\") { %>\n  <div>Welcome Instructor Yarob!</div>\n<% } %>",
+          "livePreview": false
+        }
+      ]
+    },
+    {
+      "id": "step-6",
+      "title": "6. MongoDB Atlas, Mongoose ODM & MVC",
+      "translation": "٦. قواعد البيانات MongoDB Atlas ومكتبة Mongoose",
+      "objective": "Connect Node.js to MongoDB Atlas, define a Mongoose Schema and Model in models/Article.js, and organize MVC folders.",
+      "objectiveTranslation": "ربط Node.js بـ MongoDB Atlas وتصميم Schema وModel داخل models/Article.js بتنظيم MVC.",
+      "blocks": [
+        {
+          "type": "concept_card",
+          "title": "Collections, Documents, Schema & Model",
+          "translation": "المجموعات والمستندات وهيكل البيانات في Mongoose",
+          "bodyHtml": "<p><strong>MongoDB Atlas</strong> stores JSON-like <em>Documents</em> inside <em>Collections</em> (<code>Cluster0 / test.articles</code>), each with a unique <code>_id: ObjectId(...)</code>. <strong>Mongoose (ODM)</strong> connects via <code>mongoose.connect(uri).then(...).catch(...)</code> and maps data using a <strong>Schema</strong> (blueprint: <code>title: String</code>, <code>body: String</code>, <code>numberOfLikes: Number</code>) and a <strong>Model</strong> (<code>mongoose.model(\"Article\", articleSchema)</code>) stored in <code>models/Article.js</code> under MVC structure.</p>",
+          "translationHtml": "<p>تحفظ MongoDB البيانات كمستندات شبيهة بـ JSON داخل مجموعات مثل <code>test.articles</code>. تربط مكتبة <strong>Mongoose</strong> بين Node.js وMongoDB عبر <strong>Schema</strong> (تحديد الحقول وأنواعها) و<strong>Model</strong> (أداة القراءة والكتابة) داخل مجلد <code>models/</code> وفق نمط MVC.</p>",
+          "keyPoints": [
+            "models/Article.js exports Article via module.exports = Article.",
+            "index.js imports it via const Article = require(\"./models/Article\").",
+            "MVC layout: models/ (data), views/ (EJS UI), index.js (routes/controllers)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "step-7",
+      "title": "7. Full CRUD Endpoints & async/await",
+      "translation": "٧. عمليات CRUD الكاملة مع async/await وtry/catch",
+      "objective": "Implement Create, Read All, Read One by _id, Delete by _id, and render MongoDB articles with EJS.",
+      "objectiveTranslation": "تنفيذ جميع عمليات CRUD الأربع على المقالات ودمج MongoDB مع قالب views/articles.ejs.",
+      "blocks": [
+        {
+          "type": "concept_card",
+          "title": "Async Database Operations & All 5 Article Routes",
+          "translation": "التعامل غير المتزامن مع قاعدة البيانات ومسارات المقالات الخمسة",
+          "bodyHtml": "<p>Database calls are asynchronous and take network time, so route handlers use <code>async (req, res)</code> with <code>await</code> and <code>try/catch</code> for safe error handling (HTTP 404 / 500):</p>",
+          "translationHtml": "<p>التواصل مع قاعدة البيانات عملية غير متزامنة تستغرق وقتاً، لذا نستخدم <code>async/await</code> داخل <code>try/catch</code>:</p>",
+          "keyPoints": [
+            "CREATE (Mission 6): POST /articles → new Article() + await newArticle.save() + res.json(newArticle).",
+            "READ ALL: GET /articles → const articles = await Article.find(); res.json(articles).",
+            "READ ONE (Mission 7): GET /articles/:articleId → await Article.findById(id) (returns 404 if missing, 500 on CastError).",
+            "DELETE (Mission 7): DELETE /articles/:articleId → await Article.findByIdAndDelete(id).",
+            "MONGODB + EJS (Mission 8): GET /showArticles → await Article.find() then res.render(\"articles.ejs\", { allArticles: articles })."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "step-8",
+      "title": "8. Deployment via GitHub & Render",
+      "translation": "٨. رفع المشروع على الإنترنت (GitHub & Render)",
+      "objective": "Prepare .gitignore (excluding node_modules/) and deploy a live Node.js Web Service on Render.",
+      "objectiveTranslation": "إعداد .gitignore لاستبعاد node_modules/ ونشر السيرفر على منصة Render برابط HTTPS حقيقي.",
+      "blocks": [
+        {
+          "type": "concept_card",
+          "title": "Hosting Backend Services Live on Render",
+          "translation": "نشر الـ Backend على Render بدلاً من الاستضافة الثابتة",
+          "bodyHtml": "<p>Unlike static frontend sites, a Node.js backend requires a live runtime server. Before pushing to GitHub, add <code>node_modules/</code> to <code>.gitignore</code> so you never upload thousands of heavy library files — Render automatically installs them from <code>package.json</code>.</p>",
+          "translationHtml": "<p>أضف <code>node_modules/</code> داخل <code>.gitignore</code> قبل الرفع إلى GitHub، ثم اربط المستودع بمنصة <strong>Render (Web Service)</strong> لتشغيل السيرفر برابط HTTPS عالمي يعمل من أي جهاز.</p>",
+          "keyPoints": [
+            ".gitignore: Must include node_modules/ (huge folder recreated via npm install).",
+            "Render Build Command: npm install",
+            "Render Start Command: node index.js"
+          ]
+        },
+        {
+          "type": "cheat_sheet",
+          "title": "Node.js Backend Lab Cheat Sheet",
+          "translation": "المرجع السريع لمختبر Node.js",
+          "commands": [
+            {
+              "cmd": "node -v",
+              "desc": "Verify installed Node.js version"
+            },
+            {
+              "cmd": "npm init -y",
+              "desc": "Initialize package.json"
+            },
+            {
+              "cmd": "npm install express ejs mongoose",
+              "desc": "Install core backend stack"
+            },
+            {
+              "cmd": "npx nodemon index.js",
+              "desc": "Run server with live auto-restart on save"
+            },
+            {
+              "cmd": "app.use(express.json())",
+              "desc": "Required middleware to parse req.body JSON"
+            },
+            {
+              "cmd": "await Article.find()",
+              "desc": "Read all MongoDB documents"
+            },
+            {
+              "cmd": "await newArticle.save()",
+              "desc": "Persist new document to MongoDB Atlas"
+            },
+            {
+              "cmd": "await Article.findByIdAndDelete(id)",
+              "desc": "Delete document by ObjectId"
+            }
+          ],
+          "mistakesToAvoid": [
+            "Forgetting app.use(express.json()) and getting undefined req.body.",
+            "Using browser URL bar to test POST/DELETE routes instead of Postman.",
+            "Pushing node_modules/ to GitHub instead of listing it in .gitignore."
+          ],
+          "nextSteps": [
+            "Connect a real MongoDB Atlas free cluster using environment variables (.env).",
+            "Deploy your Express API as a Render Web Service."
+          ]
+        }
+      ]
+    }
+  ],
+  "cheatSheet": {
+    "summary": "Node.js + Express + EJS + MongoDB Atlas full-stack workflow: init → express.json() → routes & EJS → Mongoose CRUD → Render deployment.",
+    "items": [
+      {
+        "label": "Start Dev Server",
+        "value": "npx nodemon index.js",
+        "note": "Auto-restarts on file save"
+      },
+      {
+        "label": "JSON Middleware",
+        "value": "app.use(express.json())",
+        "note": "Enables req.body"
+      },
+      {
+        "label": "EJS Render",
+        "value": "res.render('numbers.ejs', data)",
+        "note": "Server-side HTML"
+      },
+      {
+        "label": "Create Doc",
+        "value": "await newArticle.save()",
+        "note": "POST /articles"
+      },
+      {
+        "label": "Read All",
+        "value": "await Article.find()",
+        "note": "GET /articles"
+      },
+      {
+        "label": "Read One",
+        "value": "await Article.findById(id)",
+        "note": "GET /articles/:articleId"
+      },
+      {
+        "label": "Delete One",
+        "value": "await Article.findByIdAndDelete(id)",
+        "note": "DELETE /articles/:articleId"
+      },
+      {
+        "label": "Render Deploy",
+        "value": "Build: npm install | Start: node index.js",
+        "note": "Ignore node_modules/"
+      }
+    ]
+  }
+}
